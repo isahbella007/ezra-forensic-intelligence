@@ -1,0 +1,234 @@
+/* Lives inside a light kit section: uses its --line and --dim. */
+.form {
+  display: grid;
+  gap: 26px;
+  font-family: var(--font-display), sans-serif;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.label {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim, rgba(11, 12, 14, 0.66));
+}
+
+.req {
+  color: var(--marker);
+}
+
+.hint {
+  font-family: var(--font-hand), cursive;
+  font-size: 19px;
+  line-height: 1.1;
+  color: var(--marker);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 17px;
+  color: var(--night);
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid rgba(11, 12, 14, 0.3);
+  border-radius: 0;
+  padding: 10px 2px;
+  transition:
+    border-color 200ms,
+    background 200ms;
+}
+
+.field select {
+  cursor: pointer;
+}
+
+.field textarea {
+  resize: vertical;
+  border: 1.5px solid rgba(11, 12, 14, 0.3);
+  padding: 14px;
+  line-height: 1.6;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--marker);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: rgba(11, 12, 14, 0.38);
+}
+
+.fieldset {
+  border: 0;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.choice {
+  position: relative;
+  cursor: pointer;
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+}
+
+.choice span {
+  display: inline-block;
+  padding: 10px 16px;
+  font-size: 14.5px;
+  font-weight: 500;
+  border: 1px solid rgba(11, 12, 14, 0.3);
+  transition:
+    background 200ms,
+    color 200ms,
+    border-color 200ms;
+}
+
+.choice:hover span {
+  border-color: var(--night);
+}
+
+.choice input:checked + span {
+  background: var(--night);
+  border-color: var(--night);
+  color: var(--bone);
+}
+
+.choice input:focus-visible + span {
+  outline: 2px solid var(--marker);
+  outline-offset: 2px;
+}
+
+.warning {
+  padding: 14px 18px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--dim, rgba(11, 12, 14, 0.66));
+  border-left: 3px solid var(--marker);
+  background: rgba(255, 61, 36, 0.06);
+}
+
+.submit {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 28px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--bone);
+  background: var(--night);
+  border: 0;
+  cursor: pointer;
+  transition: background 250ms;
+}
+
+.submit span {
+  transition: transform 250ms var(--ease);
+}
+
+.submit:hover {
+  background: var(--marker);
+}
+
+.submit:hover span {
+  transform: translateX(5px);
+}
+
+/* ---------- Confirmation ---------- */
+.done {
+  padding: 40px 36px;
+  font-family: var(--font-display), sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--bone-dim);
+  background: var(--night);
+  transform: rotate(-0.6deg);
+  box-shadow: 0 30px 60px -30px rgba(11, 12, 14, 0.6);
+  animation: in 500ms var(--ease);
+}
+
+.stamp {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--marker);
+  border: 2px solid var(--marker);
+  padding: 5px 12px 4px;
+  transform: rotate(-4deg);
+  animation: stamp 380ms cubic-bezier(0.3, 1.4, 0.5, 1) 200ms both;
+}
+
+.doneTitle {
+  margin: 24px 0 12px;
+  font-weight: 600;
+  font-stretch: 82%;
+  font-variation-settings: "wdth" 82;
+  font-size: 34px;
+  line-height: 1.05;
+  color: var(--bone);
+}
+
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-0.6deg);
+  }
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.8) rotate(-10deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-4deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .done,
+  .stamp {
+    animation: none;
+  }
+}

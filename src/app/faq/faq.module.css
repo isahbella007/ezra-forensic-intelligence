@@ -1,0 +1,58 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 56px clamp(40px, 6vw, 112px);
+  align-items: start;
+}
+
+.list {
+  margin-top: 24px;
+}
+
+/* A note pinned beside the questions */
+.ready {
+  padding: 32px 30px 34px;
+  background: var(--night);
+  color: var(--bone);
+  transform: rotate(-1deg);
+  box-shadow: 0 30px 60px -30px rgba(11, 12, 14, 0.6);
+}
+
+.readyHand {
+  font-family: var(--font-hand), cursive;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--marker);
+}
+
+.readyTitle {
+  margin-top: 14px;
+  font-weight: 600;
+  font-stretch: 82%;
+  font-variation-settings: "wdth" 82;
+  font-size: clamp(24px, 2.2vw, 32px);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.readyList {
+  margin-top: 24px;
+}
+
+.readyList li {
+  font-size: 15px;
+}
+
+.readyNote {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(236, 231, 220, 0.16);
+  font-size: 14px;
+  color: var(--bone-dim);
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

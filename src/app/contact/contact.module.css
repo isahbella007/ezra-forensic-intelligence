@@ -1,0 +1,130 @@
+.anchor {
+  scroll-margin-top: 72px;
+}
+
+/* ---------- Two ways in ---------- */
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.option {
+  padding: 8px clamp(24px, 4vw, 64px) 8px 0;
+}
+
+.option + .option {
+  padding: 8px 0 8px clamp(24px, 4vw, 64px);
+  border-left: 1px solid var(--line);
+}
+
+.optionHand {
+  font-family: var(--font-hand), cursive;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--marker);
+}
+
+.optionTitle {
+  margin-top: 14px;
+  max-width: 12em;
+  font-weight: 600;
+  font-stretch: 82%;
+  font-variation-settings: "wdth" 82;
+  font-size: clamp(28px, 3vw, 46px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.optionBody {
+  margin-top: 18px;
+  max-width: 30em;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--dim);
+}
+
+.schedule {
+  margin-top: 32px;
+}
+
+/* ---------- Form + sidebar ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 64px clamp(40px, 6vw, 112px);
+  align-items: start;
+}
+
+.formTitle {
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.aside {
+  display: grid;
+  gap: 36px;
+  padding-top: 8px;
+}
+
+.block {
+  display: grid;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.block address {
+  display: grid;
+  font-style: normal;
+}
+
+.muted {
+  font-size: 14px;
+  color: var(--dim);
+}
+
+.next {
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+
+.next li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  font-size: 15px;
+}
+
+.next span {
+  font-family: var(--font-hand), cursive;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--marker);
+}
+
+.ready li {
+  font-size: 15px;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .options {
+    grid-template-columns: 1fr;
+  }
+  .option,
+  .option + .option {
+    padding: 0;
+    border-left: 0;
+  }
+  .option + .option {
+    margin-top: 48px;
+    padding-top: 48px;
+    border-top: 1px solid var(--line);
+  }
+}

@@ -1,0 +1,214 @@
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 22px var(--gutter);
+  font-family: var(--font-display), sans-serif;
+  transition:
+    background 350ms ease,
+    color 350ms ease,
+    padding 350ms var(--ease),
+    box-shadow 350ms ease;
+}
+
+/* Over the top of the page (the dark hero on the homepage) */
+.top {
+  color: var(--bone);
+  background: transparent;
+}
+
+/* At the top of a light page */
+.topLight {
+  color: var(--night);
+  background: transparent;
+}
+
+/* Over a dark section: a light bar */
+.onDark {
+  padding-top: 14px;
+  padding-bottom: 14px;
+  color: var(--night);
+  background: var(--bone);
+  box-shadow: 0 1px 0 rgba(11, 12, 14, 0.12);
+}
+
+/* Over a light section: a black bar */
+.onLight {
+  padding-top: 14px;
+  padding-bottom: 14px;
+  color: var(--bone);
+  background: var(--night);
+  box-shadow: 0 1px 0 rgba(236, 231, 220, 0.1);
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-weight: 800;
+  font-stretch: 62%;
+  font-variation-settings: "wdth" 62;
+  font-size: 30px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.brand span {
+  font-weight: 500;
+  font-stretch: 100%;
+  font-variation-settings: "wdth" 100;
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.nav {
+  display: flex;
+  gap: 30px;
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav a {
+  position: relative;
+  padding: 4px 0;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 350ms var(--ease);
+}
+
+.nav a:hover::after,
+.nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.cta {
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid currentColor;
+  transition:
+    background 250ms,
+    color 250ms;
+}
+
+.cta:hover {
+  color: var(--bone);
+  background: var(--marker);
+  border-color: var(--marker);
+}
+
+.menuButton {
+  display: none;
+  margin-left: auto;
+  padding: 8px 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Full-screen menu (phones) */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 100px var(--gutter) 40px;
+  background: var(--night);
+  color: var(--bone);
+  font-family: var(--font-display), sans-serif;
+}
+
+.menu[hidden] {
+  display: none;
+}
+
+.menu nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu nav a {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--bone-faint);
+  font-weight: 600;
+  font-stretch: 82%;
+  font-variation-settings: "wdth" 82;
+  font-size: clamp(34px, 9vw, 52px);
+  line-height: 1.05;
+  animation: menuIn 500ms var(--ease) both;
+  letter-spacing: -0.02em;
+}
+
+.menu nav a span {
+  font-family: var(--font-hand), cursive;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--marker);
+}
+
+.menuCta {
+  margin-top: 32px;
+  padding: 18px 22px;
+  background: var(--marker);
+  color: var(--bone);
+  font-weight: 600;
+  text-align: center;
+}
+
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@media (max-width: 1100px) {
+  .nav {
+    display: none;
+  }
+  .cta {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .cta {
+    display: none;
+  }
+  .menuButton {
+    display: inline-block;
+  }
+  .brand span {
+    display: none;
+  }
+}

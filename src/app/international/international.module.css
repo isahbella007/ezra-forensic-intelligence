@@ -1,0 +1,17 @@
+.mapSection {
+  padding-top: 0;
+}
+
+.ground {
+  display: grid;
+  gap: 28px;
+}
+
+.handNote {
+  font-family: var(--font-hand), cursive;
+  font-size: clamp(26px, 2.4vw, 36px);
+  line-height: 1.1;
+  color: var(--marker);
+  transform: rotate(-1.5deg);
+  transform-origin: left;
+}

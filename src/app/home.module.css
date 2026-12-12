@@ -1,0 +1,360 @@
+/* Shared bits */
+.eyebrow,
+.eyebrowDark {
+  font-family: var(--font-display), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--marker);
+}
+
+.condensed {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-stretch: 62%;
+  font-variation-settings: "wdth" 62;
+  text-transform: uppercase;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.darkLink,
+.lightLink {
+  display: inline-flex;
+  gap: 10px;
+  margin-top: 48px;
+  padding-bottom: 4px;
+  font-family: var(--font-display), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--marker);
+}
+
+.darkLink span,
+.lightLink span {
+  transition: transform 250ms var(--ease);
+}
+
+.darkLink:hover span,
+.lightLink:hover span {
+  transform: translateX(6px);
+}
+
+/* ---------- Who we work with (dark) ---------- */
+.audience {
+  background: var(--night);
+  color: var(--bone);
+  padding: clamp(120px, 16vw, 220px) var(--gutter) clamp(96px, 12vw, 160px);
+  font-family: var(--font-display), sans-serif;
+}
+
+.statement {
+  max-width: 19em;
+  font-weight: 600;
+  font-stretch: 85%;
+  font-variation-settings: "wdth" 85;
+  font-size: clamp(28px, 3.4vw, 54px);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+}
+
+.audienceList {
+  margin-top: clamp(96px, 12vw, 180px);
+}
+
+.audienceList ol {
+  list-style: none;
+  margin-top: 24px;
+  border-bottom: 1px solid var(--bone-faint);
+}
+
+.audienceRow {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 8px 40px;
+  align-items: baseline;
+  padding: 30px 0;
+  border-top: 1px solid var(--bone-faint);
+}
+
+.audienceNum {
+  font-family: var(--font-hand), cursive;
+  font-size: 30px;
+  color: var(--marker);
+}
+
+.audienceName {
+  font-weight: 600;
+  font-stretch: 82%;
+  font-variation-settings: "wdth" 82;
+  font-size: clamp(26px, 2.6vw, 42px);
+  line-height: 1.05;
+  transition:
+    transform 400ms var(--ease),
+    color 300ms;
+  letter-spacing: -0.02em;
+}
+
+.audienceBody {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--bone-dim);
+  transition: color 300ms;
+}
+
+.audienceRow:hover .audienceName {
+  transform: translateX(14px);
+}
+
+.audienceRow:hover .audienceBody {
+  color: var(--bone);
+}
+
+/* ---------- Warning signs (paper) ---------- */
+.signs {
+  background: var(--bone);
+  color: var(--night);
+  padding: clamp(100px, 13vw, 180px) var(--gutter);
+  font-family: var(--font-display), sans-serif;
+}
+
+.signsHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 32px 72px;
+  align-items: end;
+}
+
+.signsTitle {
+  margin-top: 18px;
+  max-width: 12em;
+  font-weight: 600;
+  font-stretch: 82%;
+  font-variation-settings: "wdth" 82;
+  font-size: clamp(36px, 4.2vw, 66px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.signsNote {
+  max-width: 26em;
+  font-size: 17px;
+  line-height: 1.55;
+  color: rgba(11, 12, 14, 0.68);
+}
+
+.signList {
+  list-style: none;
+  margin-top: clamp(64px, 8vw, 112px);
+  border-bottom: 1px solid rgba(11, 12, 14, 0.18);
+}
+
+.sign {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 12px 48px;
+  align-items: center;
+  padding: clamp(28px, 3.4vw, 48px) 0;
+  border-top: 1px solid rgba(11, 12, 14, 0.18);
+}
+
+.signNum {
+  font-family: var(--font-hand), cursive;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--marker);
+}
+
+.signLine {
+  font-weight: 600;
+  font-stretch: 85%;
+  font-variation-settings: "wdth" 85;
+  font-size: clamp(23px, 2.5vw, 40px);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.signBody {
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgba(11, 12, 14, 0.66);
+}
+
+/* ---------- The principal (dark) ---------- */
+.principal {
+  background: var(--night);
+  color: var(--bone);
+  padding: clamp(100px, 13vw, 180px) var(--gutter);
+  font-family: var(--font-display), sans-serif;
+}
+
+.principalLine {
+  margin-top: 14px;
+  font-family: var(--font-hand), cursive;
+  font-size: clamp(28px, 2.8vw, 42px);
+  line-height: 1;
+  color: var(--bone);
+}
+
+.principalGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: 56px clamp(40px, 6vw, 112px);
+  align-items: start;
+  margin-top: clamp(56px, 7vw, 96px);
+}
+
+.photo {
+  position: sticky;
+  top: 100px;
+}
+
+/* A print pinned to the board, until the real photo arrives */
+.photoFrame {
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: 24px;
+  background:
+    repeating-linear-gradient(0deg, rgba(236, 231, 220, 0.04) 0 2px, transparent 2px 5px),
+    radial-gradient(ellipse at 50% 38%, #2a2c31, #121316 70%);
+  border: 12px solid #e9e4d8;
+  border-bottom-width: 56px;
+  transform: rotate(-2.5deg);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+
+.photoNote {
+  font-family: var(--font-hand), cursive;
+  font-size: 26px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--marker);
+}
+
+.name {
+  font-weight: 600;
+  font-stretch: 82%;
+  font-variation-settings: "wdth" 82;
+  font-size: clamp(52px, 6.6vw, 104px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.role {
+  margin-top: 28px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+
+.bio {
+  margin-top: 28px;
+  max-width: 36em;
+  font-size: clamp(17px, 1.3vw, 20px);
+  line-height: 1.6;
+  color: var(--bone-dim);
+}
+
+.facts {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 48px;
+  border-top: 1px solid var(--bone-faint);
+}
+
+.facts li {
+  padding: 24px 16px 0 0;
+}
+
+.factValue {
+  display: block;
+  font-weight: 800;
+  font-stretch: 62%;
+  font-variation-settings: "wdth" 62;
+  font-size: clamp(40px, 3.6vw, 60px);
+  line-height: 0.9;
+}
+
+.factLabel {
+  display: block;
+  margin-top: 10px;
+  max-width: 13em;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--bone-dim);
+}
+
+/* Redaction bars need to be light on a dark page */
+.principal :global(.redact)::after {
+  background: var(--bone);
+}
+
+/* ---------- Straight answers (paper) ---------- */
+.answers {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 48px clamp(40px, 6vw, 112px);
+  align-items: start;
+  background: var(--bone);
+  color: var(--night);
+  padding: clamp(100px, 12vw, 170px) var(--gutter);
+  font-family: var(--font-display), sans-serif;
+}
+
+.answersTitle {
+  margin-top: 18px;
+  font-weight: 600;
+  font-stretch: 82%;
+  font-variation-settings: "wdth" 82;
+  font-size: clamp(40px, 4.2vw, 66px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .audienceRow,
+  .sign {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+  .audienceBody,
+  .signBody {
+    grid-column: 2;
+  }
+  .signsHead,
+  .principalGrid,
+  .answers {
+    grid-template-columns: 1fr;
+  }
+  .photo {
+    position: relative;
+    top: 0;
+    max-width: 340px;
+  }
+  .facts {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+  }
+}
+

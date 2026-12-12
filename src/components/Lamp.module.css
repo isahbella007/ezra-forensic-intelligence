@@ -1,0 +1,97 @@
+.lamp {
+  --tilt: 0deg;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  animation: switchOn 1.4s steps(1) 0.3s both;
+}
+
+@keyframes switchOn {
+  0% { opacity: 0; }
+  14% { opacity: 0.6; }
+  22% { opacity: 0.1; }
+  36%, 100% { opacity: 1; }
+}
+
+/* Everything that turns with the beam is centred on the light source */
+.fan {
+  position: absolute;
+  left: var(--sx);
+  top: var(--sy);
+  width: 0;
+  height: 0;
+  transform: rotate(var(--tilt));
+}
+
+.haze,
+.rays {
+  position: absolute;
+  left: -170vmax;
+  top: -170vmax;
+  width: 340vmax;
+  height: 340vmax;
+  /* Light thins out the further it travels */
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 0, rgba(0, 0, 0, 0.85) 16%, rgba(0, 0, 0, 0.55) 40%, rgba(0, 0, 0, 0.22) 66%, transparent 90%);
+  mask-image: radial-gradient(circle closest-side, #000 0, rgba(0, 0, 0, 0.85) 16%, rgba(0, 0, 0, 0.55) 40%, rgba(0, 0, 0, 0.22) 66%, transparent 90%);
+}
+
+.slow {
+  animation: sway 19s ease-in-out infinite alternate;
+}
+
+.fast {
+  animation: sway 11s ease-in-out -4s infinite alternate-reverse;
+}
+
+@keyframes sway {
+  from { transform: rotate(-1.6deg); }
+  to { transform: rotate(1.6deg); }
+}
+
+/* Dust drifting through the rays */
+.mote {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.mote i {
+  display: block;
+  border-radius: 50%;
+  background: rgb(255, 240, 214);
+  box-shadow: 0 0 6px rgba(255, 236, 204, 0.8);
+  animation: drift 20s ease-in-out infinite;
+}
+
+@keyframes drift {
+  0% { opacity: 0; transform: translate(0, 0); }
+  20% { opacity: 0.7; }
+  50% { opacity: 0.25; transform: translate(26px, 18px); }
+  80% { opacity: 0.6; }
+  100% { opacity: 0; transform: translate(-10px, 44px); }
+}
+
+/* The lamp itself, just off the edge */
+.glow {
+  position: absolute;
+  left: var(--sx);
+  top: var(--sy);
+  width: 70vmin;
+  height: 70vmin;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 238, 208, 0.42) 0, rgba(255, 232, 196, 0.12) 22%, transparent 62%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp,
+  .slow,
+  .fast,
+  .mote i {
+    animation: none;
+  }
+  .mote i {
+    opacity: 0.4;
+  }
+}
