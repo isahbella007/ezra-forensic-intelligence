@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Brief from "@/components/Brief";
 import Faq from "@/components/Faq";
 import { Bullets, Section, kit } from "@/components/kit";
+import { FaqExhibit } from "@/components/Exhibits";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { FAQS } from "@/lib/site";
@@ -26,6 +27,8 @@ export default function FaqPage() {
   return (
     <>
       <PageHero
+        exhibit={<FaqExhibit />}
+        plain
         eyebrow="Frequently asked questions"
         title="Straight answers before you call."
         lede="Every matter is different. These are the questions we hear most often, answered plainly."

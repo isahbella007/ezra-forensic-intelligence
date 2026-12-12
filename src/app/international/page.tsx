@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Brief from "@/components/Brief";
 import { Head, Rows, Section, kit } from "@/components/kit";
 import Marked from "@/components/Marked";
+import { InternationalExhibit } from "@/components/Exhibits";
 import PageHero from "@/components/PageHero";
 import Redacted from "@/components/Redacted";
 import Reveal from "@/components/Reveal";
@@ -64,6 +65,7 @@ export default function InternationalPage() {
   return (
     <>
       <PageHero
+        exhibit={<InternationalExhibit />}
         eyebrow="International matters · English and French"
         title="When the money crosses a border, so does the investigation."
         lede="We support attorneys, companies and development organizations on matters that run between the United States, West Africa and Europe."

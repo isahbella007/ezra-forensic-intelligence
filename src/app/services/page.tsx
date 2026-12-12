@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Brief from "@/components/Brief";
 import { Bullets, kit } from "@/components/kit";
+import { ServicesExhibit } from "@/components/Exhibits";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { pad } from "@/lib/site";
@@ -153,6 +154,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
+        exhibit={<ServicesExhibit />}
         eyebrow="Services"
         title="Investigations that begin with the money."
         lede="Every engagement starts with a clear question, a written scope and a fixed way of recording what we find. Five practice areas cover most of what clients bring to us."

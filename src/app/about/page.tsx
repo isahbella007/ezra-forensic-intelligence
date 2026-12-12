@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Brief from "@/components/Brief";
 import { Bullets, Head, Rows, Section, kit } from "@/components/kit";
 import Marked from "@/components/Marked";
+import { AboutExhibit } from "@/components/Exhibits";
 import PageHero from "@/components/PageHero";
 import Redacted from "@/components/Redacted";
 import Reveal from "@/components/Reveal";
@@ -70,6 +71,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
+        exhibit={<AboutExhibit />}
         eyebrow="About EZRA"
         title="An investigation firm run by an auditor."
         lede="EZRA was founded to bring the discipline of federal financial management and forensic accounting to private investigations, and to apply modern AI tools without giving up human judgment."

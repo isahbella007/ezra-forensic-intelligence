@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Brief from "@/components/Brief";
 import { Bullets, Head, Section, kit } from "@/components/kit";
 import Marked from "@/components/Marked";
+import { ResourcesExhibit } from "@/components/Exhibits";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import styles from "./resources.module.css";
@@ -133,6 +134,7 @@ export default function ResourcesPage() {
   return (
     <>
       <PageHero
+        exhibit={<ResourcesExhibit />}
         eyebrow="Resources"
         title="What to look for, and what to do first."
         lede="A practical guide for organizations, attorneys and families who suspect that money is not where it should be."

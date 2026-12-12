@@ -30,6 +30,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
+        plain
         eyebrow="Contact"
         title="Book a free consultation."
         lede="Tell us what you are dealing with and how soon you need an answer. We reply within one business day. Your first call is free, takes 25 minutes and is held in English."

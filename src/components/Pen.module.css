@@ -1,0 +1,62 @@
+.circled {
+  position: relative;
+  display: inline-block;
+}
+
+.circled svg {
+  position: absolute;
+  inset: -40% -14% -44% -12%;
+  width: 126%;
+  height: 184%;
+  overflow: visible;
+}
+
+.circled path {
+  fill: none;
+  stroke: var(--marker);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: pen 800ms cubic-bezier(0.6, 0.1, 0.3, 1) var(--d, 1.4s) forwards;
+}
+
+@keyframes pen {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.note {
+  display: inline-block;
+  font-family: var(--font-hand), cursive;
+  font-size: 1.85em;
+  line-height: 0.8;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--marker);
+  transform: rotate(-4deg);
+  transform-origin: left center;
+  animation: write 700ms var(--ease) calc(var(--d, 1.4s) + 0.6s) both;
+}
+
+@keyframes write {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(-20px -20px -20px -20px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circled path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .note {
+    animation: none;
+  }
+}

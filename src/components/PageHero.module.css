@@ -91,3 +91,56 @@
     transform: translateY(12px);
   }
 }
+
+/* ---------- With an exhibit on the desk ---------- */
+.withExhibit {
+  min-height: 84svh;
+}
+
+/* Keeps the text column clear of the exhibit */
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to right, var(--night) 0%, rgba(11, 12, 14, 0.9) 36%, rgba(11, 12, 14, 0) 56%);
+}
+
+.withExhibit .title {
+  max-width: 11em;
+  font-size: clamp(40px, 4.6vw, 78px);
+}
+
+.stage {
+  font-family: var(--font-mono), monospace;
+  color: rgba(246, 236, 216, 0.74);
+}
+
+@media (min-width: 901px) {
+  .withExhibit .inner > :not(.stage) {
+    max-width: 46%;
+  }
+  .stage {
+    position: absolute;
+    top: 110px;
+    bottom: 48px;
+    left: 52%;
+    right: var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 900px) {
+  .stage {
+    margin-bottom: 40px;
+  }
+  .withExhibit .inner {
+    padding-top: 108px;
+  }
+}
+
+/* No lamp, no exhibit: a quieter, shorter opening */
+.plain {
+  min-height: 58svh;
+}
