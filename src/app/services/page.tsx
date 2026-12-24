@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Brief from "@/components/Brief";
-import { Bullets, kit } from "@/components/kit";
-import { ServicesExhibit } from "@/components/Exhibits";
+import { Bullets, Section, kit } from "@/components/kit";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { pad } from "@/lib/site";
@@ -154,68 +153,45 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        exhibit={<ServicesExhibit />}
-        eyebrow="Services"
+        label="Services"
         title="Investigations that begin with the money."
         lede="Every engagement starts with a clear question, a written scope and a fixed way of recording what we find. Five practice areas cover most of what clients bring to us."
       >
         <nav className={kit.jump} aria-label="Services on this page">
-          {SERVICES.map((s, i) => (
+          {SERVICES.map((s) => (
             <a key={s.slug} href={`#${s.slug}`}>
-              <span>{pad(i + 1)}</span>
               {s.short}
             </a>
           ))}
         </nav>
       </PageHero>
 
-      {SERVICES.map((s, i) => {
-        const theme = i % 2 === 0 ? "light" : "dark";
-        return (
-          <section
-            key={s.slug}
-            id={s.slug}
-            data-theme={theme}
-            className={`${kit.section} ${kit[theme]} ${styles.service}`}
-          >
-            <div className={styles.side}>
-              <div className={kit.sticky}>
-                <span className={styles.num} aria-hidden="true">
-                  {pad(i + 1)}
-                </span>
-                <p className={styles.quote}>“{s.quote}”</p>
-              </div>
-            </div>
+      {SERVICES.map((s, i) => (
+        <Section key={s.slug} id={s.slug} alt={i % 2 === 1}>
+          <div className={styles.service}>
+            <Reveal className={styles.side}>
+              <p className={kit.label}>
+                {pad(i + 1)} / {pad(SERVICES.length)}
+              </p>
+              <h2 className={kit.title}>{s.title}</h2>
+              <p className={styles.for}>{s.for}</p>
+              <blockquote className={styles.quote}>&ldquo;{s.quote}&rdquo;</blockquote>
+            </Reveal>
 
-            <div>
-              <Reveal>
-                <p className={kit.eyebrow}>
-                  Practice area {pad(i + 1)} of {pad(SERVICES.length)}
-                </p>
-                <h2 className={styles.title}>{s.title}</h2>
-                <p className={styles.for}>{s.for}</p>
-              </Reveal>
-              <div className={styles.columns}>
-                {s.columns.map((col, c) => (
-                  <Reveal key={col.label} delay={120 + c * 120}>
-                    <h3 className={kit.label}>{col.label}</h3>
-                    <Bullets items={col.items} className={styles.list} />
-                  </Reveal>
-                ))}
-              </div>
+            <div className={styles.columns}>
+              {s.columns.map((col) => (
+                <Reveal key={col.label}>
+                  <h3 className={styles.colLabel}>{col.label}</h3>
+                  <Bullets items={col.items} />
+                </Reveal>
+              ))}
             </div>
-          </section>
-        );
-      })}
+          </div>
+        </Section>
+      ))}
 
       <Brief
-        title={
-          <>
-            Not sure which
-            <br />
-            service fits<b>?</b>
-          </>
-        }
+        title="Not sure which service fits?"
         placeholder="Describe the situation in a few sentences…"
       />
     </>

@@ -1,146 +1,44 @@
 .hero {
-  position: relative;
-  overflow: hidden;
-  min-height: 76svh;
-  display: flex;
-  background: var(--night);
-  color: var(--bone);
-  font-family: var(--font-display), sans-serif;
+  border-bottom: 1px solid var(--line);
 }
 
 .inner {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 150px var(--gutter) clamp(56px, 7vw, 96px);
-  pointer-events: none;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: calc(var(--header) + clamp(72px, 10vw, 128px)) var(--gutter) clamp(64px, 8vw, 96px);
+  animation: fade 700ms var(--ease) both;
 }
 
-.inner a,
-.inner button {
-  pointer-events: auto;
-}
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--bone-dim);
-  animation: rise 900ms var(--ease) 0.3s both;
-}
-
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--marker);
+.label {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted);
 }
 
 .title {
-  margin-top: 22px;
-  max-width: 14em;
-  font-weight: 600;
-  font-stretch: 82%;
-  font-variation-settings: "wdth" 82;
-  font-size: clamp(42px, 5.6vw, 92px);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  overflow: hidden;
-  padding-bottom: 0.1em;
-}
-
-.title > span {
-  display: block;
-  animation: lineUp 1.1s cubic-bezier(0.2, 0.8, 0.1, 1) 0.1s both;
-}
-
-.title b {
-  color: var(--marker);
+  margin-top: 18px;
+  max-width: 15em;
+  font-size: clamp(36px, 4.6vw, 60px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
 }
 
 .lede {
-  margin-top: 26px;
+  margin-top: 24px;
   max-width: 36em;
-  font-size: clamp(16px, 1.25vw, 19px);
+  font-size: clamp(17px, 1.3vw, 19px);
   line-height: 1.6;
-  color: var(--bone-dim);
-  animation: rise 900ms var(--ease) 0.5s both;
+  color: var(--ink-2);
 }
 
 .extra {
-  margin-top: 44px;
-  animation: rise 900ms var(--ease) 0.7s both;
+  margin-top: 40px;
 }
 
-@keyframes lineUp {
-  from {
-    transform: translateY(105%);
-  }
-}
-
-@keyframes rise {
+@keyframes fade {
   from {
     opacity: 0;
-    transform: translateY(12px);
   }
-}
-
-/* ---------- With an exhibit on the desk ---------- */
-.withExhibit {
-  min-height: 84svh;
-}
-
-/* Keeps the text column clear of the exhibit */
-.shade {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(to right, var(--night) 0%, rgba(11, 12, 14, 0.9) 36%, rgba(11, 12, 14, 0) 56%);
-}
-
-.withExhibit .title {
-  max-width: 11em;
-  font-size: clamp(40px, 4.6vw, 78px);
-}
-
-.stage {
-  font-family: var(--font-mono), monospace;
-  color: rgba(246, 236, 216, 0.74);
-}
-
-@media (min-width: 901px) {
-  .withExhibit .inner > :not(.stage) {
-    max-width: 46%;
-  }
-  .stage {
-    position: absolute;
-    top: 110px;
-    bottom: 48px;
-    left: 52%;
-    right: var(--gutter);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-}
-
-@media (max-width: 900px) {
-  .stage {
-    margin-bottom: 40px;
-  }
-  .withExhibit .inner {
-    padding-top: 108px;
-  }
-}
-
-/* No lamp, no exhibit: a quieter, shorter opening */
-.plain {
-  min-height: 58svh;
 }

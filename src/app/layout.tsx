@@ -1,38 +1,21 @@
 import type { Metadata } from "next";
-import { Archivo, Caveat, IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from "next/font/google";
+import { Inter, Newsreader } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import "./globals.css";
 
-// New direction: condensed display type + a marker hand for annotations
-const display = Archivo({
-  variable: "--font-display",
-  subsets: ["latin"],
-  axes: ["wdth"],
-});
-
-const hand = Caveat({
-  variable: "--font-hand",
+// One quiet typeface for everything.
+const sans = Inter({
+  variable: "--font-sans",
   subsets: ["latin"],
 });
 
-// Still used by the inner pages until they move to the new direction
+// Editorial serif for headlines (direction B, homepage trial).
 const serif = Newsreader({
   variable: "--font-serif",
   subsets: ["latin"],
   style: ["normal", "italic"],
-});
-
-const sans = IBM_Plex_Sans({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-const mono = IBM_Plex_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
+  axes: ["opsz"],
 });
 
 export const metadata: Metadata = {
@@ -46,15 +29,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${display.variable} ${hand.variable} ${serif.variable} ${sans.variable} ${mono.variable}`}
-    >
+    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <body>
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
-        <div className="grain" aria-hidden="true" />
       </body>
     </html>
   );

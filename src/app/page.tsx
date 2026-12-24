@@ -1,206 +1,263 @@
 import Link from "next/link";
-import Brief from "@/components/Brief";
 import Faq from "@/components/Faq";
-import Custody from "@/components/home/Custody";
-import Hero from "@/components/home/Hero";
-import ScrollWords from "@/components/home/ScrollWords";
-import ServiceRail from "@/components/home/ServiceRail";
-import Marked from "@/components/Marked";
-import Redacted from "@/components/Redacted";
 import Reveal from "@/components/Reveal";
-import { FAQS } from "@/lib/site";
+import ServiceRail from "@/components/home/ServiceRail";
+import Shift from "@/components/home/Shift";
+import { CTA } from "@/lib/site";
 import styles from "./home.module.css";
+
+/*
+ * All wording on this page comes from docs/EZRA Forensic Intelligence Website.pdf.
+ * Do not reword or add copy. The only agreed change is the call to action:
+ * a free 25-minute consultation instead of "Get a quote or book a call".
+ */
+
+const CREDENTIALS = [
+  "MS Forensic Accounting",
+  "Certified Fraud Examiner (CFE)",
+  "Certified Defense Financial Manager (CDFM)",
+  "Project Management Professional (PMP)",
+];
 
 const AUDIENCES = [
   {
-    name: "Law firms & litigation counsel",
+    title: "Law firms and litigation counsel",
     body: "Tracing funds, quantifying losses and organizing financial evidence for civil disputes, divorce, estate and fraud matters.",
   },
   {
-    name: "Government contractors",
+    title: "Government contractors",
     body: "Internal investigations into billing, cost allocation and compliance concerns before they reach a disclosure decision.",
   },
   {
-    name: "Corporate & audit leadership",
+    title: "Corporate and audit leadership",
     body: "Independent reviews of suspected employee fraud, vendor schemes and control failures, reported to the people who need to know.",
   },
   {
-    name: "Nonprofits & grant-makers",
-    body: "Reviews of how grant and donor funds were spent, against the award terms and the federal cost principles in 2 CFR 200.",
+    title: "Nonprofits and grant-makers",
+    body: "Reviews of how grant and donor funds were spent, measured against the award terms and the federal cost principles in 2 CFR 200.",
   },
 ];
 
 const SIGNS = [
-  {
-    pre: "Payments just under an",
-    mark: "approval limit",
-    body: "Several invoices from one vendor, each a little below the amount that needs a second signature.",
-  },
-  {
-    pre: "A vendor that",
-    mark: "matches an employee",
-    body: "A supplier whose address, phone number or bank account also appears in the personnel file.",
-  },
-  {
-    pre: "Records that",
-    mark: "go missing",
-    post: "on request",
-    body: "Receipts, contracts or approvals that cannot be found, arrive late or arrive in a different form each time.",
-  },
-  {
-    pre: "Statements that",
-    mark: "don't reconcile",
-    body: "Reported income, balances or expenses that disagree with the bank statements behind them.",
-  },
-  {
-    pre: "One person",
-    mark: "controls it all",
-    body: "The same employee requests, approves and records payments, and never hands the work to anyone else.",
-  },
-  {
-    pre: "Assets moved",
-    mark: "before a dispute",
-    body: "Transfers to relatives, new entities or other countries shortly before a filing, audit or divorce.",
-  },
+  ["Payments just under an approval limit", "Several invoices from one vendor, each a little below the amount that needs a second signature."],
+  ["A vendor that matches an employee", "A supplier whose address, phone number or bank account also appears in the personnel file."],
+  ["Records that go missing on request", "Receipts, contracts or approvals that cannot be found, arrive late or arrive in a different form each time."],
+  ["Statements that do not reconcile", "Reported income, balances or expenses that disagree with the bank statements behind them."],
+  ["One person controls the whole process", "The same employee requests, approves and records payments, and never hands the work to anyone else."],
+  ["Assets moved before a dispute", "Transfers to relatives, new entities or other countries shortly before a filing, audit or divorce."],
 ];
 
-const FACTS = [
-  { value: "15", label: "years in forensic accounting & federal finance" },
-  { value: "31", label: "accountants led at USAID, Accra" },
-  { value: "6", label: "countries in his regional portfolio" },
-  { value: "EN/FR", label: "works in English and French" },
+const STAGES = [
+  ["Intake and scoping", "A confidential call to define the question, the parties and the deadline."],
+  ["Preservation", "Records are collected and logged with a chain of custody from the first day."],
+  ["Analysis", "Forensic accounting and AI screening, followed by analyst review of every flag."],
+  ["Findings report", "A plain-language report with exhibits, methods and stated limits."],
+  ["Support for next steps", "Briefings for counsel, management or regulators, and expert testimony when it is needed."],
+];
+
+const WHY = [
+  [
+    "Fifteen years inside financial systems",
+    "Our principal has worked in federal financial management, audit readiness and forensic accounting, and has reviewed how organizations account for public money.",
+  ],
+  [
+    "AI that shows its work",
+    "Models help us find patterns faster. We record the method, test the result and never present an automated output as a conclusion.",
+  ],
+  [
+    "Reach beyond Washington",
+    "We support matters that cross borders, in English and French, with local counsel and licensed partners where the law requires them.",
+  ],
+];
+
+const QUESTIONS = [
+  {
+    q: "Do I need an attorney before I call?",
+    a: "No. If a lawsuit or regulatory action is likely, we recommend involving counsel early and working at their direction.",
+  },
+  {
+    q: "Is the first call confidential?",
+    a: "Yes. We treat what you tell us as confidential and do not contact anyone involved without your approval.",
+  },
+  {
+    q: "How long does an investigation take?",
+    a: "It depends on the volume of records, the number of accounts and parties, and any court deadline. You receive a written timeline before work begins.",
+  },
+  {
+    q: "What if I am not sure it is fraud?",
+    a: "Many engagements begin as a question. A limited initial review can show whether there is something to pursue.",
+  },
 ];
 
 export default function Home() {
   return (
-    <>
-      <Hero />
+    <div className={styles.page} data-direction="b">
+      {/* ---------- Opening ---------- */}
+      <section className={styles.hero}>
+        <div className={styles.wrap}>
+          <div className={styles.heroGrid}>
+            <div className={styles.heroText}>
+              <p className={styles.kicker}>Financial crime investigations · Washington, DC and worldwide</p>
+              <h1 className={styles.heroTitle}>
+                Financial crime,
+                <br />
+                traced to its source.
+              </h1>
+              <p className={styles.heroLede}>
+                EZRA Forensic Intelligence pairs forensic accounting with AI-assisted analysis to
+                investigate fraud, misuse of funds and financial misconduct for attorneys,
+                government contractors and corporate leadership.
+              </p>
+              <div className={styles.actions}>
+                <Link href={CTA.href} className={styles.primary}>
+                  {CTA.label}
+                </Link>
+                <Link href="#services" className={styles.secondary}>
+                  See our services
+                </Link>
+              </div>
+            </div>
+            <div className={styles.heroPhoto} aria-hidden="true">
+              <div className={styles.photoFrame}>
+                <span>Photograph to come</span>
+              </div>
+            </div>
+          </div>
+
+          <div className={styles.creds}>
+            <p className={styles.credsLabel}>Led by a principal holding</p>
+            <ul>
+              {CREDENTIALS.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
 
       {/* ---------- Who we work with ---------- */}
-      <section className={styles.audience} data-theme="dark">
-        <ScrollWords
-          className={styles.statement}
-          text="Whether the audience is a *judge,* an *audit* *committee* or a *federal* *contracting* *officer,* the work has to be accurate, documented and easy to follow."
-        />
+      <section className={styles.statement}>
+        <div className={styles.wrap}>
+          <Reveal className={styles.statementHead}>
+            <div>
+              <p className={styles.kicker}>Who we work with</p>
+              <h2 className={styles.statementText}>
+                Investigations built for the people who have to act on the findings.
+              </h2>
+            </div>
+            <p className={styles.statementLede}>
+              Whether the audience is a judge, an audit committee or a federal contracting officer,
+              the work product has to be accurate, documented and easy to follow.
+            </p>
+          </Reveal>
+          <ul className={styles.audiences}>
+            {AUDIENCES.map((a) => (
+              <Reveal as="li" key={a.title}>
+                <h3>{a.title}</h3>
+                <p>{a.body}</p>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-        <div className={styles.audienceList}>
-          <p className={styles.eyebrow}>Who we work with</p>
-          <ol>
-            {AUDIENCES.map((a, i) => (
-              <Reveal as="li" key={a.name} delay={i * 80} className={styles.audienceRow}>
-                <span className={styles.audienceNum}>{i + 1}</span>
-                <h3 className={styles.audienceName}>{a.name}</h3>
-                <p className={styles.audienceBody}>{a.body}</p>
+      <ServiceRail />
+
+      {/* ---------- Warning signs ---------- */}
+      <Shift className={`${styles.section} ${styles.signsSection}`}>
+        <div className={`${styles.wrap} ${styles.split}`}>
+          <div className={styles.sticky}>
+            <p className={styles.kicker}>Warning signs</p>
+            <h2 className={styles.title}>Six signs that a quiet question deserves a closer look.</h2>
+            <p className={styles.note}>
+              A warning sign is not proof. Many have innocent explanations, and an early,
+              confidential review is the fastest way to find out which.
+            </p>
+            <Link href="/resources" className={styles.textLink}>
+              See more warning signs and what to do in the first 48 hours →
+            </Link>
+          </div>
+          <ol className={styles.signs}>
+            {SIGNS.map(([title, body], i) => (
+              <Reveal as="li" key={title}>
+                <span className={styles.signNum}>{i + 1}</span>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </Shift>
+
+      {/* ---------- How an engagement runs ---------- */}
+      <section className={`${styles.section} ${styles.alt}`}>
+        <div className={styles.wrap}>
+          <div className={styles.head}>
+            <p className={styles.kicker}>How an engagement runs</p>
+            <h2 className={styles.title}>Five stages, each one documented.</h2>
+            <p className={styles.note}>
+              When you want it, we work at the direction of your counsel, so decisions about
+              privilege stay with your attorney.
+            </p>
+          </div>
+          <ol className={styles.stages}>
+            {STAGES.map(([title, body], i) => (
+              <Reveal as="li" key={title}>
+                <span className={styles.stageNum}>Stage {i + 1}</span>
+                <h3>{title}</h3>
+                <p>{body}</p>
               </Reveal>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* ---------- Warning signs ---------- */}
-      <section className={styles.signs} data-theme="light">
-        <div className={styles.signsHead}>
-          <Reveal>
-            <p className={styles.eyebrowDark}>Warning signs</p>
-            <h2 className={styles.signsTitle}>Six signs a quiet question deserves a closer look.</h2>
-          </Reveal>
-          <Reveal delay={150}>
-            <p className={styles.signsNote}>
-              A warning sign is not proof. Many have innocent explanations. An early, confidential
-              review is the fastest way to find out which.
-            </p>
-          </Reveal>
+      {/* ---------- Why EZRA ---------- */}
+      <section className={styles.section}>
+        <div className={`${styles.wrap} ${styles.split}`}>
+          <div>
+            <p className={styles.kicker}>Why EZRA</p>
+            <h2 className={styles.title}>Auditor-grade discipline with modern tools.</h2>
+          </div>
+          <ul className={styles.why}>
+            {WHY.map(([title, body]) => (
+              <Reveal as="li" key={title}>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </Reveal>
+            ))}
+          </ul>
         </div>
-
-        <ol className={styles.signList}>
-          {SIGNS.map((s, i) => (
-            <Reveal as="li" key={s.mark} className={styles.sign}>
-              <span className={styles.signNum}>{i + 1}.</span>
-              <p className={styles.signLine}>
-                {s.pre} <Marked>{s.mark}</Marked>
-                {s.post && ` ${s.post}`}
-              </p>
-              <p className={styles.signBody}>{s.body}</p>
-            </Reveal>
-          ))}
-        </ol>
-
-        <Link href="/resources" className={styles.darkLink}>
-          What to do in the first 48 hours <span aria-hidden="true">→</span>
-        </Link>
       </section>
 
-      <ServiceRail />
-
-      <Custody />
-
-      {/* ---------- The principal ---------- */}
-      <section className={styles.principal} data-theme="dark">
-        <Reveal className={styles.principalTop}>
-          <p className={styles.eyebrow}>Who leads the work</p>
-          <p className={styles.principalLine}>An investigation firm run by an auditor.</p>
-        </Reveal>
-
-        <div className={styles.principalGrid}>
-          <Reveal className={styles.photo}>
-            <div className={styles.photoFrame}>
-              <span>Portrait of Didier Ngay</span>
-              <span className={styles.photoNote}>photo to come</span>
-            </div>
-          </Reveal>
-
+      {/* ---------- Common questions ---------- */}
+      <section className={`${styles.section} ${styles.alt}`}>
+        <div className={`${styles.wrap} ${styles.split}`}>
           <div>
-            <Reveal>
-              <h2 className={styles.name}>
-                Didier
-                <br />
-                Ngay
-              </h2>
-              <p className={styles.role}>
-                Founder & Principal · MS Forensic Accounting · CFE · CDFM · PMP
-              </p>
-              <p className={styles.bio}>
-                Fifteen years in forensic accounting and federal financial management. Former
-                Regional Deputy Controller at the U.S. Agency for International Development
-                mission in Accra, Ghana. Before that: audit readiness for the Department of
-                Defense, finance at Amazon, where he built two LLM tools to trace accounting
-                entries, and service as an officer in the U.S. Army Reserve.
-              </p>
-            </Reveal>
-
-            <Reveal as="ul" className={styles.facts}>
-              {FACTS.map((f, i) => (
-                <li key={f.label}>
-                  <span className={styles.factValue}>
-                    <Redacted delay={400 + i * 220}>{f.value}</Redacted>
-                  </span>
-                  <span className={styles.factLabel}>{f.label}</span>
-                </li>
-              ))}
-            </Reveal>
-
-            <Link href="/about" className={styles.lightLink}>
-              About Didier and how we work <span aria-hidden="true">→</span>
+            <p className={styles.kicker}>Common questions</p>
+            <Link href="/faq" className={styles.textLink}>
+              Read all questions and answers →
             </Link>
           </div>
+          <Faq items={QUESTIONS} name="home-faq" />
         </div>
       </section>
 
-      {/* ---------- Straight answers ---------- */}
-      <section className={styles.answers} data-theme="light">
-        <Reveal>
-          <p className={styles.eyebrowDark}>Before you call</p>
-          <h2 className={styles.answersTitle}>Straight answers.</h2>
-        </Reveal>
-        <div>
-          <Faq items={FAQS.slice(0, 5)} name="home-faq" />
-          <Link href="/faq" className={styles.darkLink}>
-            All questions <span aria-hidden="true">→</span>
+      {/* ---------- Close ---------- */}
+      <section className={styles.close}>
+        <div className={`${styles.wrap} ${styles.closeInner}`}>
+          <div>
+            <h2 className={styles.title}>Tell us what you are seeing.</h2>
+            <p className={styles.note}>
+              The first conversation is confidential. We will tell you plainly whether an
+              investigation makes sense and what it would involve.
+            </p>
+          </div>
+          <Link href={CTA.href} className={styles.primary}>
+            {CTA.label}
           </Link>
         </div>
       </section>
-
-      <Brief />
-    </>
+    </div>
   );
 }

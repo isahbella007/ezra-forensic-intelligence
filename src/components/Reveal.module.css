@@ -1,9 +1,9 @@
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translateY(12px);
   transition:
-    opacity 700ms var(--ease),
-    transform 700ms var(--ease);
+    opacity 600ms var(--ease),
+    transform 600ms var(--ease);
 }
 
 .visible {

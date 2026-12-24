@@ -10,34 +10,14 @@ export default function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [openedAt, setOpenedAt] = useState(pathname);
-  // "top"/"topLight": transparent at the very top of the page. Otherwise the bar takes the
-  // opposite colour of the section underneath it.
-  const [mode, setMode] = useState<"top" | "topLight" | "onDark" | "onLight">("top");
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    let frame = 0;
-    const check = () => {
-      frame = 0;
-      // Look just below the bar, skipping the bar itself.
-      const probe = document
-        .elementsFromPoint(window.innerWidth / 2, 90)
-        .find((el) => !el.closest("[data-site-header]"));
-      const dark = probe?.closest<HTMLElement>("[data-theme]")?.dataset.theme === "dark";
-      if (window.scrollY < 24) setMode(dark ? "top" : "topLight");
-      else setMode(dark ? "onDark" : "onLight");
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(check);
-    };
-    check();
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [pathname]);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Close the menu after navigating.
   if (open && openedAt !== pathname) {
@@ -59,7 +39,7 @@ export default function SiteHeader() {
 
   return (
     <>
-      <header data-site-header className={`${styles.bar} ${styles[open ? "onLight" : mode]}`}>
+      <header className={`${styles.bar} ${scrolled || open ? styles.scrolled : ""}`}>
         <Link href="/" className={styles.brand} aria-label="EZRA Forensic Intelligence, home">
           EZRA<span>Forensic Intelligence</span>
         </Link>
@@ -91,17 +71,16 @@ export default function SiteHeader() {
         </button>
       </header>
 
-      <div id="site-menu" className={`${styles.menu} ${open ? styles.menuOpen : ""}`} hidden={!open}>
+      <div id="site-menu" className={styles.menu} hidden={!open}>
         <nav aria-label="Main">
-          {[...NAV, { href: "/contact", label: "Contact" }].map((item, i) => (
-            <Link key={item.href} href={item.href} style={{ animationDelay: `${80 + i * 50}ms` }}>
-              <span>{String(i + 1).padStart(2, "0")}</span>
+          {[...NAV, { href: "/contact", label: "Contact" }].map((item) => (
+            <Link key={item.href} href={item.href}>
               {item.label}
             </Link>
           ))}
         </nav>
         <Link href={CTA.href} className={styles.menuCta}>
-          {CTA.label} →
+          {CTA.label}
         </Link>
       </div>
     </>

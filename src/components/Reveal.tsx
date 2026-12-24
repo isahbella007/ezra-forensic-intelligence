@@ -14,7 +14,7 @@ type RevealProps = {
 /**
  * Fades and lifts its content into place the first time it scrolls into view.
  * Also sets data-revealed="true", so CSS inside it can start its own effects
- * (highlighter sweeps, lines drawing, redaction bars lifting).
+ * if needed.
  */
 export default function Reveal({
   children,

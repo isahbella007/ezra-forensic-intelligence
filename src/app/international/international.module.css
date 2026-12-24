@@ -1,17 +1,35 @@
-.mapSection {
-  padding-top: 0;
-}
-
-.ground {
+.regions {
+  list-style: none;
   display: grid;
-  gap: 28px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px clamp(32px, 4vw, 56px);
 }
 
-.handNote {
-  font-family: var(--font-hand), cursive;
-  font-size: clamp(26px, 2.4vw, 36px);
-  line-height: 1.1;
-  color: var(--marker);
-  transform: rotate(-1.5deg);
-  transform-origin: left;
+.regions li {
+  padding-top: 20px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.region {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.regionNote {
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.after {
+  margin-top: 24px;
+  font-size: 16px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 700px) {
+  .regions {
+    grid-template-columns: 1fr;
+  }
 }

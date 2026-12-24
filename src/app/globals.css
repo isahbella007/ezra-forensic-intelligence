@@ -1,81 +1,32 @@
 :root {
-  /* Paper and ink */
-  --paper: #f3efe6;
-  --paper-raised: #fbf9f4;
-  --ink: #111b2b;
-  --ink-soft: #3a4556;
-  --muted: #6d6a62;
-  --rule: rgba(17, 27, 43, 0.14);
-  --rule-strong: rgba(17, 27, 43, 0.32);
+  --bg: #ffffff;
+  --bg-alt: #f7f6f3;
+  --ink: #16181d;
+  --ink-2: #4a4f58;
+  --muted: #80858e;
+  --line: #e7e5e0;
+  --line-strong: #cfccc5;
+  /* The only accent: buttons and links */
+  --accent: #1f3a5f;
+  --accent-dark: #162b47;
 
-  /* The one signal colour: a red marker on a case file */
-  --flag: #b42318;
-  --flag-soft: rgba(180, 35, 24, 0.07);
-  --highlight: rgba(232, 186, 72, 0.42);
-
+  --gutter: clamp(20px, 5vw, 80px);
+  --max: 1200px;
+  --header: 76px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --page-x: clamp(20px, 5vw, 72px);
-  --max: 1240px;
-
-  /* Night desk (new direction) */
-  --night: #0b0c0e;
-  --night-2: #141518;
-  --bone: #ece7dc;
-  --bone-dim: rgba(236, 231, 220, 0.62);
-  --bone-faint: rgba(236, 231, 220, 0.14);
-  --marker: #ff3d24;
-  --uv: #6fe7ff;
-  --gutter: clamp(20px, 4vw, 64px);
 }
 
-/* Film grain over the whole site */
-.grain {
-  position: fixed;
-  inset: -50%;
-  z-index: 100;
-  pointer-events: none;
-  opacity: 0.07;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 1.4 -0.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  animation: grain 1.2s steps(6) infinite;
-}
-
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  20% { transform: translate(-3%, 2%); }
-  40% { transform: translate(2%, -3%); }
-  60% { transform: translate(-2%, -1%); }
-  80% { transform: translate(3%, 3%); }
-  100% { transform: translate(0, 0); }
-}
-
-/* Hand-drawn marker circle that draws itself when its <Reveal> is in view */
-.marker-ring {
-  position: relative;
-  display: inline-block;
-  white-space: nowrap;
-}
-
-.marker-ring > svg {
-  position: absolute;
-  inset: -22% -9% -26% -7%;
-  width: 116%;
-  height: 148%;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.marker-ring path {
-  fill: none;
-  stroke: var(--marker);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 900ms cubic-bezier(0.6, 0.1, 0.3, 1) var(--ring-delay, 350ms);
-}
-
-[data-revealed="true"] .marker-ring path {
-  stroke-dashoffset: 0;
+/* Direction B (private-bank editorial), on trial on the homepage only */
+body:has([data-direction="b"]) {
+  --bg: #f5f1e8;
+  --bg-alt: #ece6da;
+  --ink: #1a1a17;
+  --ink-2: #4d4b45;
+  --muted: #86827a;
+  --line: #ddd6c8;
+  --line-strong: #c4bba9;
+  --accent: #233d30;
+  --accent-dark: #182c22;
 }
 
 * {
@@ -86,14 +37,15 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header) + 16px);
 }
 
 body {
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -105,56 +57,20 @@ a {
 }
 
 ::selection {
-  background: var(--highlight);
+  background: rgba(31, 58, 95, 0.14);
 }
 
 :focus-visible {
-  outline: 2px solid var(--flag);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
-}
-
-/* Highlighter sweep: starts when the surrounding <Reveal> scrolls into view */
-.hl {
-  background-image: linear-gradient(var(--highlight), var(--highlight));
-  background-repeat: no-repeat;
-  background-position: 0 88%;
-  background-size: 0% 38%;
-  transition: background-size 900ms var(--ease) 450ms;
-  padding: 0 0.04em;
-}
-
-[data-revealed="true"] .hl {
-  background-size: 100% 38%;
-}
-
-/* Redaction bar that lifts away to reveal a fact */
-.redact {
-  position: relative;
-  display: inline-block;
-}
-
-.redact::after {
-  content: "";
-  position: absolute;
-  inset: 4% -2px;
-  background: var(--ink);
-  transform-origin: right;
-  transition:
-    transform 700ms var(--ease) var(--redact-delay, 300ms),
-    opacity 200ms linear calc(var(--redact-delay, 300ms) + 550ms);
-}
-
-[data-revealed="true"] .redact::after {
-  transform: scaleX(0);
-  opacity: 0;
 }
 
 /* Details still to be supplied by EZRA */
 .placeholder {
-  font-family: var(--font-mono), monospace;
-  font-size: 0.85em;
-  background: rgba(232, 186, 72, 0.22);
-  border: 1px dashed rgba(17, 27, 43, 0.35);
+  font-size: 0.88em;
+  color: var(--ink-2);
+  background: #fbf6e4;
+  border: 1px dashed var(--line-strong);
   padding: 1px 6px;
   white-space: nowrap;
 }

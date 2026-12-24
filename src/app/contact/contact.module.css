@@ -1,53 +1,36 @@
-.anchor {
-  scroll-margin-top: 72px;
-}
-
-/* ---------- Two ways in ---------- */
 .options {
   display: grid;
   grid-template-columns: 1fr 1fr;
 }
 
 .option {
-  padding: 8px clamp(24px, 4vw, 64px) 8px 0;
+  padding-right: clamp(24px, 4vw, 64px);
 }
 
 .option + .option {
-  padding: 8px 0 8px clamp(24px, 4vw, 64px);
+  padding: 0 0 0 clamp(24px, 4vw, 64px);
   border-left: 1px solid var(--line);
 }
 
-.optionHand {
-  font-family: var(--font-hand), cursive;
-  font-size: 30px;
-  line-height: 1;
-  color: var(--marker);
-}
-
 .optionTitle {
-  margin-top: 14px;
-  max-width: 12em;
-  font-weight: 600;
-  font-stretch: 82%;
-  font-variation-settings: "wdth" 82;
-  font-size: clamp(28px, 3vw, 46px);
-  line-height: 1.05;
+  margin-top: 12px;
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 500;
+  line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
 .optionBody {
-  margin-top: 18px;
+  margin-top: 14px;
   max-width: 30em;
   font-size: 16px;
-  line-height: 1.6;
-  color: var(--dim);
+  color: var(--ink-2);
 }
 
 .schedule {
-  margin-top: 32px;
+  margin-top: 28px;
 }
 
-/* ---------- Form + sidebar ---------- */
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
@@ -56,51 +39,54 @@
 }
 
 .formTitle {
-  margin-bottom: clamp(32px, 4vw, 48px);
+  margin-bottom: clamp(32px, 4vw, 44px);
 }
 
 .aside {
   display: grid;
-  gap: 36px;
-  padding-top: 8px;
+  gap: 32px;
 }
 
 .block {
   display: grid;
-  gap: 10px;
+  gap: 8px;
   padding-top: 20px;
-  border-top: 1px solid var(--line);
-  font-size: 16px;
-  line-height: 1.55;
+  border-top: 1px solid var(--line-strong);
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.blockLabel {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
 }
 
 .block address {
   display: grid;
   font-style: normal;
+  color: var(--ink);
 }
 
 .muted {
   font-size: 14px;
-  color: var(--dim);
+  color: var(--muted);
 }
 
 .next {
   list-style: none;
   display: grid;
-  gap: 14px;
+  gap: 12px;
 }
 
 .next li {
   display: grid;
-  grid-template-columns: 28px 1fr;
-  font-size: 15px;
+  grid-template-columns: 24px 1fr;
 }
 
 .next span {
-  font-family: var(--font-hand), cursive;
-  font-size: 24px;
-  line-height: 1;
-  color: var(--marker);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .ready li {
@@ -123,8 +109,8 @@
     border-left: 0;
   }
   .option + .option {
-    margin-top: 48px;
-    padding-top: 48px;
+    margin-top: 40px;
+    padding-top: 40px;
     border-top: 1px solid var(--line);
   }
 }

@@ -30,25 +30,15 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        plain
-        eyebrow="Contact"
+        label="Contact"
         title="Book a free consultation."
         lede="Tell us what you are dealing with and how soon you need an answer. We reply within one business day. Your first call is free, takes 25 minutes and is held in English."
-      >
-        <nav className={kit.jump} aria-label="Ways to reach us">
-          <a href="#book">
-            <span>1</span>Talk first
-          </a>
-          <a href="#form">
-            <span>2</span>Write first
-          </a>
-        </nav>
-      </PageHero>
+      />
 
-      <Section theme="dark" tight id="book" className={styles.anchor}>
+      <Section tight id="book">
         <div className={styles.options}>
           <Reveal className={styles.option}>
-            <p className={styles.optionHand}>Talk first</p>
+            <p className={kit.label}>Talk first</p>
             <h2 className={styles.optionTitle}>Book a free 25-minute call.</h2>
             <p className={styles.optionBody}>
               A confidential call, in English. We listen, ask questions and tell you how we would
@@ -58,8 +48,8 @@ export default function ContactPage() {
               <span className="placeholder">{PENDING.scheduling}</span>
             </p>
           </Reveal>
-          <Reveal delay={120} className={styles.option}>
-            <p className={styles.optionHand}>Write first</p>
+          <Reveal className={styles.option}>
+            <p className={kit.label}>Write first</p>
             <h2 className={styles.optionTitle}>Send us a few sentences.</h2>
             <p className={styles.optionBody}>
               Use the form below. After a short call to confirm the facts, you receive a written
@@ -72,17 +62,17 @@ export default function ContactPage() {
         </div>
       </Section>
 
-      <Section theme="light" id="form" className={styles.anchor}>
+      <Section alt id="form">
         <div className={styles.layout}>
           <Reveal>
-            <p className={kit.eyebrow}>Request form</p>
+            <p className={kit.label}>Request form</p>
             <h2 className={`${kit.title} ${styles.formTitle}`}>Tell us what you are seeing.</h2>
             <ContactForm />
           </Reveal>
 
           <aside className={styles.aside}>
             <Reveal className={styles.block}>
-              <h3 className={kit.label}>Office</h3>
+              <h3 className={styles.blockLabel}>Office</h3>
               <address>
                 {OFFICE.name}
                 {OFFICE.lines.map((l) => (
@@ -92,8 +82,8 @@ export default function ContactPage() {
               <p className={styles.muted}>Meetings by appointment.</p>
             </Reveal>
 
-            <Reveal className={styles.block} delay={80}>
-              <h3 className={kit.label}>Reach us directly</h3>
+            <Reveal className={styles.block}>
+              <h3 className={styles.blockLabel}>Reach us directly</h3>
               <p>
                 <span className="placeholder">{PENDING.email}</span>
               </p>
@@ -103,8 +93,8 @@ export default function ContactPage() {
               <p className={styles.muted}>Eastern Time. International callers welcome.</p>
             </Reveal>
 
-            <Reveal className={styles.block} delay={160}>
-              <h3 className={kit.label}>What happens next</h3>
+            <Reveal className={styles.block}>
+              <h3 className={styles.blockLabel}>What happens next</h3>
               <ol className={styles.next}>
                 {NEXT.map((n, i) => (
                   <li key={n}>
@@ -115,8 +105,8 @@ export default function ContactPage() {
               </ol>
             </Reveal>
 
-            <Reveal className={styles.block} delay={240}>
-              <h3 className={kit.label}>Helpful to have ready</h3>
+            <Reveal className={styles.block}>
+              <h3 className={styles.blockLabel}>Helpful to have ready</h3>
               <Bullets items={READY} className={styles.ready} />
             </Reveal>
           </aside>

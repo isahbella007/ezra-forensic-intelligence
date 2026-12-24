@@ -147,7 +147,7 @@ export default function ContactForm() {
       </p>
 
       <button type="submit" className={styles.submit}>
-        Send my request <span aria-hidden="true">→</span>
+        Send my request
       </button>
     </form>
   );

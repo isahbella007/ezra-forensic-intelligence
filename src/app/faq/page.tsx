@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Brief from "@/components/Brief";
 import Faq from "@/components/Faq";
 import { Bullets, Section, kit } from "@/components/kit";
-import { FaqExhibit } from "@/components/Exhibits";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { FAQS } from "@/lib/site";
@@ -27,27 +26,20 @@ export default function FaqPage() {
   return (
     <>
       <PageHero
-        exhibit={<FaqExhibit />}
-        plain
-        eyebrow="Frequently asked questions"
+        label="Frequently asked questions"
         title="Straight answers before you call."
         lede="Every matter is different. These are the questions we hear most often, answered plainly."
       />
 
-      <Section theme="light">
+      <Section>
         <div className={styles.layout}>
-          <div>
-            <p className={kit.eyebrow}>Questions and answers</p>
-            <div className={styles.list}>
-              <Faq items={FAQS} />
-            </div>
-          </div>
+          <Faq items={FAQS} />
 
           <aside className={kit.sticky}>
             <Reveal className={styles.ready}>
-              <p className={styles.readyHand}>Before the first call…</p>
+              <p className={kit.label}>Before the first call</p>
               <h2 className={styles.readyTitle}>Helpful to have, though not required.</h2>
-              <Bullets items={READY} className={styles.readyList} />
+              <Bullets items={READY} />
               <p className={styles.readyNote}>
                 Your first call is free, confidential, held in English and takes 25 minutes.
               </p>
@@ -56,15 +48,7 @@ export default function FaqPage() {
         </div>
       </Section>
 
-      <Brief
-        title={
-          <>
-            Ready to talk
-            <br />
-            it through<b>?</b>
-          </>
-        }
-      />
+      <Brief title="Ready to talk it through?" />
     </>
   );
 }

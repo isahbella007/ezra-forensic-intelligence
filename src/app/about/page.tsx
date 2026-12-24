@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import Brief from "@/components/Brief";
 import { Bullets, Head, Rows, Section, kit } from "@/components/kit";
-import Marked from "@/components/Marked";
-import { AboutExhibit } from "@/components/Exhibits";
 import PageHero from "@/components/PageHero";
-import Redacted from "@/components/Redacted";
 import Reveal from "@/components/Reveal";
 import { PENDING } from "@/lib/site";
 import styles from "./about.module.css";
@@ -19,7 +16,7 @@ const FACTS = [
   { value: "15", label: "years in forensic accounting & federal finance" },
   { value: "31", label: "accountants led at USAID, Accra" },
   { value: "6", label: "countries in his regional portfolio" },
-  { value: "EN/FR", label: "works in English and French" },
+  { value: "EN / FR", label: "works in English and French" },
 ];
 
 const CREDENTIALS = [
@@ -71,37 +68,34 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        exhibit={<AboutExhibit />}
-        eyebrow="About EZRA"
+        label="About EZRA"
         title="An investigation firm run by an auditor."
         lede="EZRA was founded to bring the discipline of federal financial management and forensic accounting to private investigations, and to apply modern AI tools without giving up human judgment."
       />
 
       {/* The principal */}
-      <Section theme="light">
+      <Section>
         <div className={styles.profile}>
           <div className={kit.sticky}>
             <Reveal>
               <div className={styles.photo}>
                 <span>Portrait of Didier Ngay</span>
-                <span className={styles.photoNote}>photo to come</span>
+                <span>Photo to come</span>
               </div>
             </Reveal>
           </div>
 
           <div>
             <Reveal>
-              <p className={kit.eyebrow}>The principal</p>
-              <h2 className={styles.name}>Didier Ngay</h2>
-              <p className={styles.role}>Founder & Principal · MS · CFE · CDFM · PMP</p>
+              <p className={kit.label}>The principal</p>
+              <h2 className={kit.title}>Didier Ngay</h2>
+              <p className={styles.role}>Founder and Principal · MS · CFE · CDFM · PMP</p>
             </Reveal>
 
             <Reveal as="ul" className={styles.facts}>
-              {FACTS.map((f, i) => (
+              {FACTS.map((f) => (
                 <li key={f.label}>
-                  <span className={styles.factValue}>
-                    <Redacted delay={400 + i * 220}>{f.value}</Redacted>
-                  </span>
+                  <span className={styles.factValue}>{f.value}</span>
                   <span className={styles.factLabel}>{f.label}</span>
                 </li>
               ))}
@@ -133,42 +127,30 @@ export default function AboutPage() {
             </Reveal>
 
             <Reveal className={styles.creds}>
-              <h3 className={kit.label}>Credentials</h3>
-              <Bullets items={CREDENTIALS} className={styles.credList} />
+              <h3 className={styles.credLabel}>Credentials</h3>
+              <Bullets items={CREDENTIALS} />
             </Reveal>
           </div>
         </div>
       </Section>
 
-      <Section theme="dark">
-        <Head eyebrow="How we work" title="Four commitments that apply to every matter." />
+      <Section alt>
+        <Head label="How we work" title="Four commitments that apply to every matter." />
         <Rows items={COMMITMENTS.map((c) => ({ key: c.title, title: c.title, body: c.body }))} />
       </Section>
 
-      <Section theme="light">
+      <Section>
         <div className={kit.split}>
           <div className={kit.sticky}>
-            <Head
-              stack
-              eyebrow="What clients can expect"
-              title={
-                <>
-                  Plain answers and <Marked>no surprises.</Marked>
-                </>
-              }
-            />
+            <Head stack label="What clients can expect" title="Plain answers and no surprises." />
           </div>
           <Rows items={EXPECT.map((e) => ({ key: e.title, title: e.title, body: e.body }))} />
         </div>
       </Section>
 
-      <Section theme="dark" tight>
+      <Section alt tight>
         <div className={kit.split}>
-          <Head
-            stack
-            eyebrow="Licensing and staff"
-            title="Licensed to investigate in the District of Columbia."
-          />
+          <Head stack label="Licensing and staff" title="Licensed to investigate in the District of Columbia." />
           <Reveal className={styles.license}>
             <p>
               EZRA Forensic Intelligence, LLC is a licensed private detective business in the
@@ -184,15 +166,7 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Brief
-        title={
-          <>
-            Start with a
-            <br />
-            confidential call<b>.</b>
-          </>
-        }
-      />
+      <Brief title="Start with a confidential call." />
     </>
   );
 }

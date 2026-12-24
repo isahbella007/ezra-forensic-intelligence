@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
 import Brief from "@/components/Brief";
 import { Head, Rows, Section, kit } from "@/components/kit";
-import Marked from "@/components/Marked";
-import { InternationalExhibit } from "@/components/Exhibits";
 import PageHero from "@/components/PageHero";
-import Redacted from "@/components/Redacted";
 import Reveal from "@/components/Reveal";
-import RouteMap from "@/components/RouteMap";
 import styles from "./international.module.css";
 
 export const metadata: Metadata = {
@@ -14,6 +10,12 @@ export const metadata: Metadata = {
   description:
     "Cross-border financial investigations between the United States, West Africa and Europe, in English and French.",
 };
+
+const REGIONS = [
+  { name: "United States", note: "Office in Washington, DC" },
+  { name: "West Africa", note: "Ghana and neighboring countries" },
+  { name: "Europe", note: "Remote, and on site on request" },
+];
 
 const MATTERS = [
   {
@@ -65,53 +67,51 @@ export default function InternationalPage() {
   return (
     <>
       <PageHero
-        exhibit={<InternationalExhibit />}
-        eyebrow="International matters · English and French"
+        label="International matters · English and French"
         title="When the money crosses a border, so does the investigation."
         lede="We support attorneys, companies and development organizations on matters that run between the United States, West Africa and Europe."
       />
 
-      <Section theme="dark" tight className={styles.mapSection}>
-        <RouteMap />
+      <Section tight>
+        <ul className={styles.regions}>
+          {REGIONS.map((r) => (
+            <Reveal as="li" key={r.name}>
+              <h2 className={styles.region}>{r.name}</h2>
+              <p className={styles.regionNote}>{r.note}</p>
+            </Reveal>
+          ))}
+        </ul>
       </Section>
 
-      <Section theme="light">
-        <Head
-          eyebrow="What we handle"
-          title="Cross-border work that needs one team to see the whole file."
-        />
+      <Section alt>
+        <Head label="What we handle" title="Cross-border work that needs one team to see the whole file." />
         <Rows items={MATTERS.map((m) => ({ key: m.title, title: m.title, body: m.body }))} />
       </Section>
 
-      <Section theme="dark">
+      <Section>
         <div className={kit.split}>
           <div className={kit.sticky}>
             <Head
               stack
-              eyebrow="How we work abroad"
-              title={
-                <>
-                  Local law decides who may do what. We <Marked>plan around it.</Marked>
-                </>
-              }
+              label="How we work abroad"
+              title="Local law decides who may do what. We plan around it."
             />
           </div>
           <Rows items={PRINCIPLES.map((p) => ({ key: p.title, title: p.title, body: p.body }))} />
         </div>
       </Section>
 
-      <Section theme="light">
+      <Section alt>
         <div className={kit.split}>
-          <Head stack eyebrow="Experience on the ground" title="Built on work in Africa and Europe." />
-          <Reveal className={styles.ground}>
+          <Head stack label="Experience on the ground" title="Built on work in Africa and Europe." />
+          <Reveal>
             <p className={kit.big}>
-              Our principal served as <Redacted delay={500}>Regional Deputy Controller</Redacted> at
-              the U.S. Agency for International Development mission in{" "}
-              <Redacted delay={800}>Accra, Ghana</Redacted>, responsible for financial management
-              across a <Redacted delay={1100}>six-country regional portfolio</Redacted>, and has
-              worked with partners, host-government counterparts and auditors across the region.
+              Our principal served as Regional Deputy Controller at the U.S. Agency for
+              International Development mission in Accra, Ghana, responsible for financial
+              management across a six-country regional portfolio, and has worked with partners,
+              host-government counterparts and auditors across the region.
             </p>
-            <p className={styles.handNote}>
+            <p className={styles.after}>
               That experience shapes how we read foreign records, and how we ask for them.
             </p>
           </Reveal>
@@ -119,13 +119,7 @@ export default function InternationalPage() {
       </Section>
 
       <Brief
-        title={
-          <>
-            Working across
-            <br />
-            borders<b>?</b>
-          </>
-        }
+        title="Working across borders?"
         placeholder="Which countries are involved, and what has to be established?"
       />
     </>
