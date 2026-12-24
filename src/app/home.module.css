@@ -602,3 +602,14 @@
     aspect-ratio: 4 / 5;
   }
 }
+
+/* Phones: no photo placeholder in the hero, and "See our services" sits
+   above the consultation button. */
+@media (max-width: 600px) {
+  .heroPhoto {
+    display: none;
+  }
+  .actions .secondary {
+    order: -1;
+  }
+}
