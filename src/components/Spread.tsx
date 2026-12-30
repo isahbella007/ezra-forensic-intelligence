@@ -2,7 +2,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import type { ReactNode } from "react";
 import Reveal from "./Reveal";
-import { Kicker, Section } from "./ui";
+import { copyText, Kicker, Section, showCopy, type Copy } from "./ui";
 
 export const NUMERALS = ["I", "II", "III", "IV", "V", "VI"];
 const serif = "var(--font-serif), Georgia, serif";
@@ -29,9 +29,9 @@ type Props = {
   id?: string;
   numeral: string;
   label?: string;
-  title: string;
+  title: ReactNode;
   /** A closing line on the green page, under a thin rule. */
-  foot?: string;
+  foot?: ReactNode;
   /** The paper page on wide screens. */
   page: ReactNode;
   /** What phones show under the green page (defaults to the paper page). */
@@ -88,7 +88,7 @@ export function Spread({ id, numeral, label, title, foot, page, phone }: Props) 
               fontFamily: serif,
               fontSize: { xs: 64, md: 104 },
               lineHeight: 0.9,
-              color: "rgba(245, 241, 232, 0.3)",
+              color: "rgba(245, 241, 232, 0.85)",
             }}
           >
             {numeral}
@@ -142,22 +142,22 @@ export function Spread({ id, numeral, label, title, foot, page, phone }: Props) 
 }
 
 /** Paper page: two ruled lists side by side, each under a green label. */
-export function PageLists({ columns }: { columns: { label: string; items: string[] }[] }) {
+export function PageLists({ columns }: { columns: { label: Copy; items: Copy[] }[] }) {
   return (
     <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "40px clamp(28px, 3.5vw, 48px)" }}>
       {columns.map((col) => (
-        <div key={col.label}>
+        <div key={copyText(col.label)}>
           <Kicker sx={{ pb: "12px", borderBottom: 1, borderColor: "primary.main", color: "primary.main" }}>
-            {col.label}
+            {showCopy(col.label)}
           </Kicker>
           <Box component="ul">
             {col.items.map((item) => (
               <Typography
                 component="li"
-                key={item}
+                key={copyText(item)}
                 sx={{ py: "13px", borderBottom: 1, borderColor: "divider", lineHeight: 1.5 }}
               >
-                {item}
+                {showCopy(item)}
               </Typography>
             ))}
           </Box>

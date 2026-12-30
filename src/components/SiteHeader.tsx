@@ -54,7 +54,7 @@ export default function SiteHeader() {
           color: "text.primary",
         })}
       >
-        <Toolbar disableGutters sx={{ minHeight: `${HEADER}px !important`, px: EDGE, gap: 5 }}>
+        <Toolbar disableGutters sx={{ minHeight: `${HEADER}px !important`, px: EDGE, gap: 2.5, [WIDE]: { gap: 5 } }}>
           <Link
             href="/"
             aria-label="EZRA Forensic Intelligence, home"
@@ -98,8 +98,14 @@ export default function SiteHeader() {
             })}
           </Box>
 
-          <Button variant="outlined" href={CTA.href} sx={{ display: "none", [WIDE]: { display: "inline-flex" } }}>
-            Free consultation
+          {/* Shown at every width; the bar is fixed, so it stays in view while scrolling */}
+          <Button
+            variant="outlined"
+            href={CTA.href}
+            onClick={() => setOpen(false)}
+            sx={{ ml: "auto", whiteSpace: "nowrap", [WIDE]: { ml: 0 } }}
+          >
+            Book a call
           </Button>
 
           <Button
@@ -107,7 +113,7 @@ export default function SiteHeader() {
             onClick={toggle}
             aria-expanded={open}
             aria-controls="site-menu"
-            sx={{ [WIDE]: { display: "none" }, ml: "auto", p: "8px 0", minWidth: 0, color: "text.primary", "&:hover, &.Mui-focusVisible": { bgcolor: "transparent" } }}
+            sx={{ [WIDE]: { display: "none" }, p: "8px 0", minWidth: 0, color: "text.primary", "&:hover, &.Mui-focusVisible": { bgcolor: "transparent" } }}
           >
             {open ? "Close" : "Menu"}
           </Button>

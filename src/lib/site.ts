@@ -1,7 +1,7 @@
 export const NAV = [
   { href: "/services", label: "Services" },
   { href: "/international", label: "International" },
-  { href: "/resources", label: "Resources" },
+  { href: "/resources", label: "Client Guide" },
   { href: "/faq", label: "FAQ" },
   { href: "/about", label: "About" },
 ];
@@ -32,7 +32,8 @@ export const DISCLAIMER_RESOURCES =
 
 export const pad = (n: number) => String(n).padStart(2, "0");
 
-export const FAQS = [
+/** From client feedback, shown in sand for review: `added` marks a whole question, `more` extends an answer. */
+export const FAQS: { q: string; a: string; added?: boolean; more?: string }[] = [
   {
     q: "Do I need an attorney before I call?",
     a: "No. If a lawsuit or regulatory action is likely, we recommend involving counsel early and working at their direction.",
@@ -64,10 +65,16 @@ export const FAQS = [
   {
     q: "How do you use AI, and what happens to my data?",
     a: "AI tools help us screen large record sets, and a person reviews every result. We agree in writing which systems will hold your data and how AI tools may be used on it.",
+    more: "The tools flag unusual payments, match names and accounts across files, and search emails and contracts. A person checks each flag against the source records. We never enter client records into public AI tools.",
   },
   {
     q: "Do you work outside Washington, DC?",
     a: "Yes. We support matters across the United States and abroad, and use local counsel or licensed partners where local law requires them.",
+  },
+  {
+    q: "How do your fees work?",
+    a: "Quoted on request.",
+    added: true,
   },
   {
     q: "How and when do I pay?",

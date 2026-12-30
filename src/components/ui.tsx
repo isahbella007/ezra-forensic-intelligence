@@ -169,7 +169,7 @@ export function Rows({
         >
           <Typography
             component="span"
-            sx={{ pt: "6px", fontSize: 12, fontWeight: 500, letterSpacing: "0.14em", color: "ezra.muted" }}
+            sx={{ pt: "6px", fontSize: 12, fontWeight: 500, letterSpacing: "0.14em", color: "text.primary" }}
           >
             {String(i + 1).padStart(2, "0")}
           </Typography>
@@ -306,6 +306,26 @@ export function TextLink({ href, children, sx }: { href: string; children: React
   );
 }
 
+/**
+ * Copy added after client feedback, marked in sand so it can be reviewed.
+ * Once approved, return `children` alone here to clear every highlight.
+ */
+export function Added({ children }: { children: ReactNode }) {
+  return (
+    <Box
+      component="span"
+      sx={{ px: "4px", py: "1px", color: "#1a1a17", bgcolor: "#e2d2ac", boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone" }}
+    >
+      {children}
+    </Box>
+  );
+}
+
+/** A piece of copy in a data list: plain, or `{ added }` when it came from client feedback. */
+export type Copy = string | { added: string };
+export const copyText = (c: Copy) => (typeof c === "string" ? c : c.added);
+export const showCopy = (c: Copy) => (typeof c === "string" ? c : <Added>{c.added}</Added>);
+
 /** Details still to be supplied by EZRA, shown so they are easy to spot. */
 export function Placeholder({ children, block = false }: { children: ReactNode; block?: boolean }) {
   return (
@@ -409,7 +429,7 @@ export function HeroIndex({
                 component="span"
                 sx={
                   numerals
-                    ? { flex: "none", minWidth: 28, textAlign: "right", fontFamily: "var(--font-serif), Georgia, serif", fontSize: "clamp(18px, 1.5vw, 21px)", color: "rgba(245, 241, 232, 0.7)" }
+                    ? { flex: "none", minWidth: 28, textAlign: "right", fontFamily: "var(--font-serif), Georgia, serif", fontSize: "clamp(18px, 1.5vw, 21px)", color: "rgba(245, 241, 232, 0.9)" }
                     : { flex: "none", fontSize: 14, color: "rgba(245, 241, 232, 0.74)" }
                 }
               >
@@ -454,7 +474,7 @@ export function MarkedList({ items, marks }: { items: { title: string; body: str
           <Box
             component="span"
             aria-hidden="true"
-            sx={{ gridRow: "span 2", fontFamily: "var(--font-serif), Georgia, serif", fontSize: { xs: 28, md: 36 }, lineHeight: 1, color: "ezra.muted" }}
+            sx={{ gridRow: "span 2", fontFamily: "var(--font-serif), Georgia, serif", fontSize: { xs: 28, md: 36 }, lineHeight: 1, color: "text.primary" }}
           >
             {marks[i]}
           </Box>

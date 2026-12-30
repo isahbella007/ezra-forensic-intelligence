@@ -9,12 +9,13 @@ import GlossaryCards from "@/components/GlossaryCards";
 import { Band, Head, HeroIndex, MarkedList, Section, Split, Sticky } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Resources",
+  title: "Client Guide",
   description:
     "A practical guide for organizations, attorneys and families who suspect that money is not where it should be.",
 };
 
-/* All wording on this page comes from the content PDF. Do not add to it. */
+/* All wording on this page comes from the content PDF, except its name: "Resources" became
+   "Client Guide" after client feedback. The address is still /resources. */
 
 const SIGN_GROUPS = [
   {
@@ -144,7 +145,7 @@ export default function ResourcesPage() {
     <>
       <PageHero
         tone="green"
-        label="Resources"
+        label="Client Guide"
         title="What to look for, and what to do first."
         lede="A practical guide for organizations, attorneys and families who suspect that money is not where it should be."
         aside={

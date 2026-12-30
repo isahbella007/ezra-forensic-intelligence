@@ -93,7 +93,7 @@ export default function GlossaryCards({ terms }: { terms: Term[] }) {
                 sx={{ ...face, border: 1, borderColor: "ezra.rule", transition: "border-color 250ms" }}
               >
                 <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <Typography variant="overline" component="span" sx={{ color: "ezra.muted", lineHeight: 1 }}>
+                  <Typography variant="overline" component="span" sx={{ color: "text.primary", lineHeight: 1 }}>
                     {String(i + 1).padStart(2, "0")}
                   </Typography>
                   <Box className="mark" sx={{ color: "text.secondary", transition: "color 250ms" }}>

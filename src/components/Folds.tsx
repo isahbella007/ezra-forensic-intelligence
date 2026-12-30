@@ -7,8 +7,9 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { useState } from "react";
 import { Plus } from "./Faq";
+import { copyText, showCopy, type Copy } from "./ui";
 
-type Fold = { title: string; body?: string; list?: string[] };
+type Fold = { title: Copy; body?: string; list?: Copy[] };
 
 /**
  * Phones: a chapter's contents as rows that open on tap, one at a time.
@@ -19,11 +20,13 @@ export default function Folds({ items, titles = "label" }: { items: Fold[]; titl
 
   return (
     <Box sx={{ px: "var(--gutter)", py: 1 }}>
-      {items.map((it, i) => (
+      {items.map((it, i) => {
+        const id = copyText(it.title);
+        return (
         <Accordion
-          key={it.title}
-          expanded={open === it.title}
-          onChange={(_, isOpen) => setOpen(isOpen ? it.title : false)}
+          key={id}
+          expanded={open === id}
+          onChange={(_, isOpen) => setOpen(isOpen ? id : false)}
           sx={{ borderBottom: i === items.length - 1 ? 0 : 1, borderColor: "ezra.rule" }}
         >
           <AccordionSummary
@@ -35,11 +38,11 @@ export default function Folds({ items, titles = "label" }: { items: Fold[]; titl
           >
             {titles === "label" ? (
               <Typography variant="overline" component="span" sx={{ color: "primary.main" }}>
-                {it.title}
+                {showCopy(it.title)}
               </Typography>
             ) : (
               <Typography variant="h3" component="span" sx={{ fontSize: 20, lineHeight: 1.3 }}>
-                {it.title}
+                {showCopy(it.title)}
               </Typography>
             )}
           </AccordionSummary>
@@ -52,17 +55,18 @@ export default function Folds({ items, titles = "label" }: { items: Fold[]; titl
                 {it.list.map((item) => (
                   <Typography
                     component="li"
-                    key={item}
+                    key={copyText(item)}
                     sx={{ py: "12px", borderBottom: 1, borderColor: "divider", lineHeight: 1.5 }}
                   >
-                    {item}
+                    {showCopy(item)}
                   </Typography>
                 ))}
               </Box>
             )}
           </AccordionDetails>
         </Accordion>
-      ))}
+        );
+      })}
     </Box>
   );
 }

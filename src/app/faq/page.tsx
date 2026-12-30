@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   description: "Straight answers before you call.",
 };
 
-/* All wording on this page comes from the content PDF. Do not add to it.
+/* All wording on this page comes from the content PDF. Do not reword it.
+   Questions added from client feedback are marked `added` in lib/site.ts.
    The PDF's pricing sections are left out at the client's request. */
 const READY = [
   "A short timeline of what happened and when you noticed it",

@@ -4,20 +4,33 @@ import Link from "@mui/material/Link";
 import Brief from "@/components/Brief";
 import Folds from "@/components/Folds";
 import PageHero from "@/components/PageHero";
+import { Added, showCopy, type Copy } from "@/components/ui";
 import { NUMERALS, PageLists, Spread, Spreads } from "@/components/Spread";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Every engagement starts with a clear question, a written scope and a fixed way of recording what we find. Five practice areas cover most of what clients bring to us.",
+    "Every engagement starts with a clear question, a written scope and a fixed way of recording what we find. Six practice areas cover most of what clients bring to us.",
 };
 
-/* All wording on this page comes from the content PDF. Do not add to it. */
+/*
+ * Wording on this page comes from the content PDF. Do not reword it. The exceptions came
+ * from client feedback: `line` (the hero's one-line summaries) and anything marked `added`.
+ */
 
-const SERVICES = [
+type Service = {
+  slug: string;
+  title: Copy;
+  line: string;
+  for: Copy;
+  columns: { label: Copy; items: Copy[] }[];
+};
+
+const SERVICES: Service[] = [
   {
     slug: "forensic-accounting",
     title: "Forensic accounting investigations",
+    line: "Trace missing or misused funds",
     for: "For suspected fraud, misappropriation and financial misconduct.",
     columns: [
       {
@@ -44,6 +57,7 @@ const SERVICES = [
   {
     slug: "ai-analysis",
     title: "AI-assisted evidence analysis",
+    line: "Search large records with AI",
     for: "For large record sets that are too big to read line by line.",
     columns: [
       {
@@ -62,6 +76,7 @@ const SERVICES = [
           "The method and settings are written down",
           "Results are tested against records we can verify",
           "Client data stays inside agreed systems",
+          { added: "Client records are never entered into public AI tools" },
         ],
       },
     ],
@@ -69,6 +84,7 @@ const SERVICES = [
   {
     slug: "deepfake-verification",
     title: "Deepfake and digital media verification",
+    line: "Detect deepfakes and forgeries",
     for: "For audio, video, images and documents whose authenticity is in doubt.",
     columns: [
       {
@@ -93,6 +109,7 @@ const SERVICES = [
   {
     slug: "due-diligence",
     title: "Due diligence and open-source intelligence",
+    line: "Vet people and companies",
     for: "For decisions about people and companies you do not yet know well.",
     columns: [
       {
@@ -117,6 +134,7 @@ const SERVICES = [
   {
     slug: "expert-witness",
     title: "Expert witness testimony",
+    line: "Explain the evidence in court",
     for: "For disputes that turn on financial evidence and need a qualified, independent voice.",
     columns: [
       {
@@ -139,6 +157,32 @@ const SERVICES = [
       },
     ],
   },
+  {
+    slug: "business-valuation",
+    title: { added: "Business valuation" },
+    line: "Establish what a business is worth",
+    for: { added: "For decisions and disputes that depend on what a business is worth." },
+    columns: [
+      {
+        label: { added: "When it is needed" },
+        items: [
+          { added: "Sale, purchase or buyout of a business" },
+          { added: "Divorce and estate matters" },
+          { added: "Disputes between owners" },
+          { added: "Testing a value that someone else has stated" },
+        ],
+      },
+      {
+        label: { added: "What you receive" },
+        items: [
+          { added: "A written valuation report" },
+          { added: "The records and assumptions behind the figure" },
+          { added: "The method, explained in plain language" },
+          { added: "A clear statement of limits" },
+        ],
+      },
+    ],
+  },
 ];
 
 export default function ServicesPage() {
@@ -148,7 +192,12 @@ export default function ServicesPage() {
         tone="green"
         label="Services"
         title="Investigations that begin with the money."
-        lede="Every engagement starts with a clear question, a written scope and a fixed way of recording what we find. Five practice areas cover most of what clients bring to us."
+        lede={
+          <>
+            Every engagement starts with a clear question, a written scope and a fixed way of recording what we
+            find. <Added>Six</Added> practice areas cover most of what clients bring to us.
+          </>
+        }
         aside={<Contents />}
       />
 
@@ -159,8 +208,8 @@ export default function ServicesPage() {
             key={s.slug}
             id={s.slug}
             numeral={NUMERALS[i]}
-            title={s.title}
-            foot={s.for}
+            title={showCopy(s.title)}
+            foot={showCopy(s.for)}
             page={<PageLists columns={s.columns} />}
             phone={<Folds items={s.columns.map((c) => ({ title: c.label, list: c.items }))} />}
           />
@@ -175,7 +224,7 @@ export default function ServicesPage() {
   );
 }
 
-/** The hero's contents page: title, dotted leader, chapter numeral. Each line jumps to its chapter. */
+/** The hero's contents page: one-line summary, dotted leader, chapter numeral. Each line jumps to its chapter. */
 function Contents() {
   return (
     <Box component="nav" aria-label="Practice areas" sx={{ borderTop: "1px solid rgba(245, 241, 232, 0.4)" }}>
@@ -187,29 +236,32 @@ function Contents() {
               sx={{
                 display: "flex",
                 alignItems: "baseline",
-                gap: 1.5,
+                gap: { xs: 1, sm: 1.5 },
                 py: "16px",
                 fontFamily: "var(--font-serif), Georgia, serif",
-                fontSize: "clamp(18px, 1.5vw, 21px)",
+                // Small enough on phones for every line to stay on one row
+                fontSize: { xs: "clamp(15px, 4.6vw, 18px)", md: "clamp(18px, 1.5vw, 21px)" },
                 lineHeight: 1.3,
                 color: "ezra.ivory",
                 "& .leader": { transition: "opacity 250ms" },
                 "&:hover .leader": { opacity: 1 },
               }}
             >
-              <span>{s.title}</span>
+              <span>
+                <Added>{s.line}</Added>
+              </span>
               <Box
                 className="leader"
                 aria-hidden="true"
                 sx={{
                   flex: 1,
-                  minWidth: 24,
+                  minWidth: { xs: 0, sm: 24 },
                   borderBottom: "1px dotted rgba(245, 241, 232, 0.5)",
                   opacity: 0.6,
                   transform: "translateY(-5px)",
                 }}
               />
-              <Box component="span" sx={{ flex: "none", minWidth: 28, textAlign: "right", color: "rgba(245, 241, 232, 0.7)" }}>
+              <Box component="span" sx={{ flex: "none", minWidth: 28, textAlign: "right", color: "rgba(245, 241, 232, 0.9)" }}>
                 {NUMERALS[i]}
               </Box>
             </Link>

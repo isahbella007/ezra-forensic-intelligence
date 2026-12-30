@@ -7,13 +7,14 @@ import Faq from "@/components/Faq";
 import Reveal from "@/components/Reveal";
 import ServiceRail from "@/components/home/ServiceRail";
 import Shift from "@/components/home/Shift";
-import { Kicker, RuleGrid, RuleItem, SECTION_Y, Section, Split, Sticky, TextLink, Title } from "@/components/ui";
+import { Added, Kicker, RuleGrid, RuleItem, SECTION_Y, Section, Split, Sticky, TextLink, Title } from "@/components/ui";
 import { CTA } from "@/lib/site";
 
 /*
  * All wording on this page comes from docs/EZRA Forensic Intelligence Website.pdf.
- * Do not reword or add copy. The only agreed change is the call to action:
- * a free 25-minute consultation instead of "Get a quote or book a call".
+ * Do not reword it. The agreed changes are the call to action (a free 25-minute
+ * consultation instead of "Get a quote or book a call") and copy added from
+ * client feedback, which is wrapped in <Added>.
  */
 
 const CREDENTIALS = [
@@ -23,7 +24,7 @@ const CREDENTIALS = [
   "Project Management Professional (PMP)",
 ];
 
-const AUDIENCES = [
+const AUDIENCES: { title: string; body: string; added?: boolean }[] = [
   {
     title: "Law firms and litigation counsel",
     body: "Tracing funds, quantifying losses and organizing financial evidence for civil disputes, divorce, estate and fraud matters.",
@@ -39,6 +40,16 @@ const AUDIENCES = [
   {
     title: "Nonprofits and grant-makers",
     body: "Reviews of how grant and donor funds were spent, measured against the award terms and the federal cost principles in 2 CFR 200.",
+  },
+  {
+    title: "Individuals and families",
+    body: "Locating assets, tracing funds and documenting financial facts in divorce, estate and inheritance matters.",
+    added: true,
+  },
+  {
+    title: "Business owners",
+    body: "Business valuation for a sale, buyout or dispute, and reviews of suspected theft or misuse of company funds.",
+    added: true,
   },
 ];
 
@@ -127,7 +138,11 @@ export default function Home() {
               >
                 EZRA Forensic Intelligence pairs forensic accounting with AI-assisted analysis to
                 investigate fraud, misuse of funds and financial misconduct for attorneys,
-                government contractors and corporate leadership.
+                government contractors and corporate leadership.{" "}
+                <Added>
+                  We also serve individuals and business owners, including those who need a
+                  business valuation. We work across borders, in English and French.
+                </Added>
               </Typography>
               <Box
                 sx={{
@@ -140,11 +155,9 @@ export default function Home() {
                 }}
               >
                 <Button href={CTA.href}>{CTA.label}</Button>
-                {/* Phones: "See our services" sits above the consultation button */}
                 <Link
                   href="#services"
                   sx={{
-                    order: { xs: -1, sm: 0 },
                     pb: "3px",
                     fontSize: 15,
                     fontWeight: 500,
@@ -195,7 +208,7 @@ export default function Home() {
               fontSize: 15,
             }}
           >
-            <Typography sx={{ pt: "22px", pr: 3, fontSize: 15, color: "ezra.muted" }}>
+            <Typography sx={{ pt: "22px", pr: 3, fontSize: 15, color: "text.secondary" }}>
               Led by a principal holding
             </Typography>
             <Box
@@ -232,8 +245,8 @@ export default function Home() {
           <Reveal
             sx={{
               display: "grid",
-              // Same four columns as the list below: heading over the first two, sentence over the last two
-              gridTemplateColumns: { xs: "1fr", md: "repeat(4, minmax(0, 1fr))" },
+              // Same three columns as the list below: heading over the first two, sentence over the last
+              gridTemplateColumns: { xs: "1fr", md: "repeat(3, minmax(0, 1fr))" },
               columnGap: "clamp(32px, 3vw, 40px)",
               // The sentence's first line sits on the heading's first baseline
               alignItems: "baseline",
@@ -246,18 +259,18 @@ export default function Home() {
             >
               Investigations built for the people who have to act on the findings.
             </Typography>
-            <Typography sx={{ gridColumn: { md: "span 2" }, mt: { xs: "24px", md: 0 }, maxWidth: "30em", fontSize: 17, color: ivoryDim }}>
+            <Typography sx={{ mt: { xs: "24px", md: 0 }, maxWidth: "30em", fontSize: 17, color: ivoryDim }}>
               Whether the audience is a judge, an audit committee or a federal contracting officer,
               the work product has to be accurate, documented and easy to follow.
             </Typography>
           </Reveal>
 
-          <RuleGrid columns={{ xs: 1, sm: 2, md: 4 }} sx={{ mt: "clamp(72px, 9vw, 120px)" }}>
+          <RuleGrid columns={{ xs: 1, sm: 2, md: 3 }} sx={{ mt: "clamp(72px, 9vw, 120px)" }}>
             {AUDIENCES.map((a) => (
               <RuleItem key={a.title} rows={2} sx={{ borderColor: "rgba(245, 241, 232, 0.3)" }}>
-                <Typography variant="h3">{a.title}</Typography>
+                <Typography variant="h3">{a.added ? <Added>{a.title}</Added> : a.title}</Typography>
                 <Typography variant="body2" sx={{ mt: "14px", color: ivoryDim }}>
-                  {a.body}
+                  {a.added ? <Added>{a.body}</Added> : a.body}
                 </Typography>
               </RuleItem>
             ))}
@@ -288,7 +301,7 @@ export default function Home() {
                 <Reveal as="li" key={title} sx={{ pt: "18px", borderTop: 1, borderColor: "ezra.rule" }}>
                   <Box
                     component="span"
-                    sx={{ fontFamily: "var(--font-serif), Georgia, serif", fontSize: 40, lineHeight: 1, color: "ezra.muted" }}
+                    sx={{ fontFamily: "var(--font-serif), Georgia, serif", fontSize: 40, lineHeight: 1, color: "text.primary" }}
                   >
                     {i + 1}
                   </Box>
@@ -318,7 +331,7 @@ export default function Home() {
         <RuleGrid component="ol" columns={{ xs: 1, sm: 2, md: 5 }} sx={{ columnGap: "32px" }}>
           {STAGES.map(([title, body], i) => (
             <RuleItem key={title} rows={3}>
-              <Typography variant="overline" component="span" sx={{ color: "ezra.muted", letterSpacing: "0.14em" }}>
+              <Typography variant="overline" component="span" sx={{ color: "text.primary", letterSpacing: "0.14em" }}>
                 Stage {i + 1}
               </Typography>
               <Typography variant="h3" sx={{ mt: "12px" }}>
@@ -330,6 +343,9 @@ export default function Home() {
             </RuleItem>
           ))}
         </RuleGrid>
+        <TextLink href="/resources#engagements" sx={{ mt: "clamp(48px, 5vw, 64px)" }}>
+          <Added>See example cases and what you receive →</Added>
+        </TextLink>
       </Section>
 
       {/* ---------- Why EZRA ---------- */}
@@ -352,12 +368,22 @@ export default function Home() {
 
       {/* ---------- Common questions ---------- */}
       <Section alt>
-        <Split sx={{ gridTemplateColumns: { md: "minmax(0, 0.9fr) minmax(0, 1.2fr)" }, gap: "56px clamp(40px, 7vw, 120px)" }}>
-          <div>
-            <Kicker>Common questions</Kicker>
-            <TextLink href="/faq">Read all questions and answers →</TextLink>
-          </div>
-          <Faq items={QUESTIONS} />
+        {/* Phones: label, questions, then the link. Wide: label and link on the left, questions on the right. */}
+        <Split
+          sx={{
+            gridTemplateColumns: { md: "minmax(0, 0.9fr) minmax(0, 1.2fr)" },
+            gridTemplateAreas: { xs: '"label" "questions" "link"', md: '"label questions" "link questions"' },
+            gridTemplateRows: { md: "auto 1fr" },
+            gap: { xs: "32px", md: "0 clamp(40px, 7vw, 120px)" },
+          }}
+        >
+          <Kicker sx={{ gridArea: "label" }}>Common questions</Kicker>
+          <Box sx={{ gridArea: "questions" }}>
+            <Faq items={QUESTIONS} />
+          </Box>
+          <TextLink href="/faq" sx={{ gridArea: "link", justifySelf: "start", mt: { xs: 0, md: "36px" } }}>
+            Read all questions and answers →
+          </TextLink>
         </Split>
       </Section>
 

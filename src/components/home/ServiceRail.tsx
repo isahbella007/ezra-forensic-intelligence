@@ -3,11 +3,11 @@
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { useEffect, useRef } from "react";
-import { TextLink } from "@/components/ui";
+import { Added, showCopy, TextLink, type Copy } from "@/components/ui";
 import { EDGE, HEADER } from "@/theme";
 
-// Wording from the content document. Do not edit.
-const SERVICES = [
+// Wording from the content document. Do not edit. `added` marks copy from client feedback.
+const SERVICES: { slug: string; title: Copy; body: Copy }[] = [
   {
     slug: "forensic-accounting",
     title: "Forensic accounting investigations",
@@ -33,9 +33,17 @@ const SERVICES = [
     title: "Expert witness testimony",
     body: "When a case turns on financial evidence, we provide an independent expert opinion for depositions, hearings, arbitration and trial. The opinion rests on the records, the method is disclosed and it goes no further than the evidence supports.",
   },
+  {
+    slug: "business-valuation",
+    title: { added: "Business valuation" },
+    body: {
+      added:
+        "A documented opinion of what a business is worth, for a sale, buyout, divorce or dispute. We set out the records, the method and the assumptions behind the figure.",
+    },
+  },
 ];
 
-const ROMAN = ["I", "II", "III", "IV", "V"];
+const ROMAN = ["I", "II", "III", "IV", "V", "VI"];
 
 /**
  * Practice areas that slide sideways while the page scrolls down.
@@ -151,7 +159,7 @@ export default function ServiceRail() {
               What we do
             </Typography>
             <Typography variant="h2" sx={{ mt: "18px", fontSize: "clamp(34px, 3.6vw, 52px)", lineHeight: 1.06 }}>
-              Five practice areas, one evidence trail.
+              <Added>Six</Added> practice areas, one evidence trail.
             </Typography>
             <Box
               aria-hidden="true"
@@ -168,14 +176,14 @@ export default function ServiceRail() {
               <Box
                 component="span"
                 aria-hidden="true"
-                sx={{ fontFamily: serif, fontSize: { xs: 44, md: 64 }, lineHeight: 1, color: "ezra.rule" }}
+                sx={{ fontFamily: serif, fontSize: { xs: 44, md: 64 }, lineHeight: 1, color: "text.primary" }}
               >
                 {ROMAN[i]}
               </Box>
               <Typography variant="h3" sx={{ mt: "28px", fontSize: "clamp(28px, 2.6vw, 38px)", lineHeight: 1.1 }}>
-                {s.title}
+                {showCopy(s.title)}
               </Typography>
-              <Typography sx={{ mt: "20px", color: "text.secondary" }}>{s.body}</Typography>
+              <Typography sx={{ mt: "20px", color: "text.secondary" }}>{showCopy(s.body)}</Typography>
             </Box>
           ))}
 

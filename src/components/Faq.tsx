@@ -6,9 +6,10 @@ import AccordionSummary from "@mui/material/AccordionSummary";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { useState } from "react";
+import { Added } from "./ui";
 
 type Props = {
-  items: { q: string; a: string }[];
+  items: { q: string; a: string; added?: boolean; more?: string }[];
   /** Show 01, 02… beside each question, with the answer lined up under the question. */
   numbered?: boolean;
 };
@@ -64,17 +65,25 @@ export default function Faq({ items, numbered = false }: Props) {
                 variant="overline"
                 component="span"
                 aria-hidden="true"
-                sx={{ flex: "none", width: { xs: 40, md: 72 }, pt: "6px", color: "ezra.muted", lineHeight: 1.6 }}
+                sx={{ flex: "none", width: { xs: 40, md: 72 }, pt: "6px", color: "text.primary", lineHeight: 1.6 }}
               >
                 {String(i + 1).padStart(2, "0")}
               </Typography>
             )}
             <Typography variant="h3" component="span" sx={{ fontSize: numbered ? { xs: 20, md: 24 } : 21, lineHeight: 1.3 }}>
-              {f.q}
+              {f.added ? <Added>{f.q}</Added> : f.q}
             </Typography>
           </AccordionSummary>
           <AccordionDetails sx={numbered ? { pl: { xs: "40px", md: "72px" } } : undefined}>
-            <Typography sx={{ maxWidth: "40em", color: "text.secondary" }}>{f.a}</Typography>
+            <Typography sx={{ maxWidth: "40em", color: "text.secondary" }}>
+              {f.added ? <Added>{f.a}</Added> : f.a}
+              {f.more && (
+                <>
+                  {" "}
+                  <Added>{f.more}</Added>
+                </>
+              )}
+            </Typography>
           </AccordionDetails>
         </Accordion>
       ))}
