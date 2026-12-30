@@ -4,7 +4,9 @@ import Typography from "@mui/material/Typography";
 import Brief from "@/components/Brief";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
-import { Bullets, Head, RuleGrid, RuleItem, Section, Split, Sticky } from "@/components/ui";
+import Folds from "@/components/Folds";
+import GlossaryCards from "@/components/GlossaryCards";
+import { Band, Head, HeroIndex, MarkedList, Section, Split, Sticky } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Resources",
@@ -128,36 +130,76 @@ const TERMS = [
   },
 ];
 
+const NUMERALS = ["I", "II", "III", "IV"];
+const SECTIONS = [
+  { id: "warning-signs", name: "Warning signs" },
+  { id: "first-48-hours", name: "If you suspect fraud" },
+  { id: "engagements", name: "Illustrative engagements" },
+  { id: "glossary", name: "Terms you will hear" },
+];
+const anchor = { scrollMarginTop: "var(--header)" };
+
 export default function ResourcesPage() {
   return (
     <>
       <PageHero
+        tone="green"
         label="Resources"
         title="What to look for, and what to do first."
         lede="A practical guide for organizations, attorneys and families who suspect that money is not where it should be."
+        aside={
+          <HeroIndex
+            numerals
+            label="On this page"
+            items={SECTIONS.map((x, i) => ({ name: x.name, note: NUMERALS[i], href: `#${x.id}` }))}
+          />
+        }
       />
 
-      {/* Warning signs */}
-      <Section>
+      {/* I. Warning signs: three settings, each a ruled list. Phones: rows that open on tap. */}
+      <Section id="warning-signs" sx={anchor}>
         <Head
           label="Warning signs"
           title="Patterns that come up again and again."
           lede="None of these proves wrongdoing. Each one is a reason to ask a question while the records still exist."
         />
-        <RuleGrid columns={{ xs: 1, md: 3 }} sx={{ gap: "48px clamp(32px, 4vw, 56px)" }}>
+        <Box
+          sx={{
+            display: { xs: "none", md: "grid" },
+            gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+            gridTemplateRows: "auto auto",
+            columnGap: "clamp(32px, 4vw, 56px)",
+          }}
+        >
           {SIGN_GROUPS.map((g) => (
-            <RuleItem key={g.title} rows={2}>
-              <Typography variant="h3" sx={{ mb: "20px" }}>
+            <Reveal key={g.title} sx={{ gridRow: "span 2", display: "grid", gridTemplateRows: "subgrid" }}>
+              <Typography
+                variant="h3"
+                sx={{ pb: "16px", borderBottom: "2px solid", borderColor: "primary.main", alignSelf: "end" }}
+              >
                 {g.title}
               </Typography>
-              <Bullets items={g.items} />
-            </RuleItem>
+              <Box component="ul">
+                {g.items.map((item) => (
+                  <Typography
+                    component="li"
+                    key={item}
+                    sx={{ py: "14px", borderBottom: 1, borderColor: "divider", lineHeight: 1.5 }}
+                  >
+                    {item}
+                  </Typography>
+                ))}
+              </Box>
+            </Reveal>
           ))}
-        </RuleGrid>
+        </Box>
+        <Box sx={{ display: { md: "none" }, mx: "calc(-1 * var(--gutter))", borderTop: 1, borderColor: "text.primary" }}>
+          <Folds titles="serif" items={SIGN_GROUPS.map((g) => ({ title: g.title, list: g.items }))} />
+        </Box>
       </Section>
 
-      {/* The first 48 hours */}
-      <Section alt>
+      {/* II. The first 48 hours: the green band, heading held while the steps pass */}
+      <Band id="first-48-hours" sx={anchor}>
         <Split>
           <Sticky>
             <Head
@@ -167,95 +209,92 @@ export default function ResourcesPage() {
               lede="What you do early often decides what can be proved later. This is general guidance, not legal advice."
             />
           </Sticky>
-          <Box component="ol" sx={{ borderTop: 1, borderColor: "text.primary" }}>
-            {STEPS.map((step, i) => (
-              <Reveal
-                as="li"
-                key={step.title}
-                sx={{
-                  display: "grid",
-                  gridTemplateColumns: { xs: "1fr", sm: "88px minmax(0, 1fr)" },
-                  gap: "6px 32px",
-                  py: "28px",
-                  borderBottom: 1,
-                  borderColor: "ezra.rule",
-                }}
-              >
-                <Typography
-                  variant="overline"
-                  component="span"
-                  sx={{ gridRow: { sm: "span 2" }, pt: { sm: "4px" }, color: "ezra.muted", letterSpacing: "0.14em" }}
-                >
-                  Step {i + 1}
-                </Typography>
-                <Typography variant="h3">{step.title}</Typography>
-                <Typography sx={{ color: "text.secondary" }}>{step.body}</Typography>
-              </Reveal>
-            ))}
-          </Box>
+          <MarkedList marks={STEPS.map((_, i) => String(i + 1))} items={STEPS} />
         </Split>
-      </Section>
+      </Band>
 
-      {/* Illustrative engagements */}
-      <Section>
+      {/* III. Illustrative engagements: a case register, one row per case, columns aligned */}
+      <Section alt id="engagements" sx={anchor}>
         <Head
           label="Illustrative engagements"
           title="What the work looks like in practice."
           lede="These scenarios are built from common fact patterns. They are not descriptions of past clients."
         />
-        <RuleGrid component="ol" columns={{ xs: 1, md: 3 }} sx={{ gap: "48px clamp(32px, 4vw, 56px)" }}>
-          {CASES.map((c) => (
-            <RuleItem key={c.title} rows={4}>
-              <Typography variant="h4">{c.title}</Typography>
-              <Typography variant="body2" sx={{ mt: "18px", color: "text.secondary" }}>
-                <Box component="strong" sx={{ fontWeight: 600, color: "text.primary" }}>
-                  Situation.
-                </Box>{" "}
-                {c.situation}
-              </Typography>
-              {[
-                ["Our work", c.work],
-                ["You receive", c.receive],
-              ].map(([label, text]) => (
-                <Box key={label} sx={{ mt: "20px", pt: 2, borderTop: 1, borderColor: "ezra.rule" }}>
-                  <Typography variant="overline" component="p" sx={{ color: "text.secondary", letterSpacing: "0.14em" }}>
-                    {label}
-                  </Typography>
-                  <Typography variant="body2" sx={{ mt: 1, color: "text.secondary" }}>
-                    {text}
-                  </Typography>
-                </Box>
-              ))}
-            </RuleItem>
-          ))}
-        </RuleGrid>
-      </Section>
-
-      {/* Glossary */}
-      <Section alt>
-        <Head label="Terms you will hear" title="A short glossary." />
         <Box
-          component="dl"
+          component="ol"
           sx={{
             display: "grid",
-            gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
-            columnGap: "clamp(40px, 6vw, 96px)",
+            gridTemplateColumns: { xs: "1fr", md: "minmax(0, 0.8fr) repeat(3, minmax(0, 1fr))" },
+            columnGap: "clamp(28px, 3vw, 44px)",
             borderTop: 1,
             borderColor: "text.primary",
           }}
         >
-          {TERMS.map((t) => (
-            <Reveal key={t.term} sx={{ py: 3, borderBottom: 1, borderColor: "ezra.rule" }}>
-              <Typography variant="h3" component="dt">
-                {t.term}
-              </Typography>
-              <Typography variant="body2" component="dd" sx={{ mt: 1, color: "text.secondary" }}>
-                {t.def}
-              </Typography>
+          {CASES.map((c, i) => (
+            <Reveal
+              as="li"
+              key={c.title}
+              sx={{
+                gridColumn: { md: "1 / -1" },
+                display: "grid",
+                gridTemplateColumns: { xs: "1fr", md: "subgrid" },
+                py: { xs: "32px", md: "44px" },
+                borderBottom: 1,
+                borderColor: "ezra.rule",
+              }}
+            >
+              <div>
+                <Typography variant="overline" component="p" sx={{ color: "primary.main", lineHeight: 1.6 }}>
+                  {String(i + 1).padStart(2, "0")}
+                </Typography>
+                <Typography variant="h4" component="h3" sx={{ mt: "14px", maxWidth: "10em" }}>
+                  {c.title}
+                </Typography>
+              </div>
+              {/* Wide screens: three aligned columns, each under a green label */}
+              {[
+                ["Situation", c.situation],
+                ["Our work", c.work],
+                ["You receive", c.receive],
+              ].map(([label, text]) => (
+                <Box key={label} sx={{ display: { xs: "none", md: "block" } }}>
+                  <Typography
+                    variant="overline"
+                    component="p"
+                    sx={{ pb: "10px", borderBottom: 1, borderColor: "primary.main", color: "primary.main", lineHeight: 1.6 }}
+                  >
+                    {label}
+                  </Typography>
+                  <Typography sx={{ mt: "12px", color: "text.secondary", fontSize: 15, lineHeight: 1.6 }}>{text}</Typography>
+                </Box>
+              ))}
+              {/* Phones: the situation in full, then the two answers open on tap */}
+              <Box sx={{ display: { md: "none" } }}>
+                <Typography sx={{ mt: "18px", color: "text.secondary", fontSize: 15, lineHeight: 1.6 }}>
+                  <Box component="strong" sx={{ fontWeight: 600, color: "text.primary" }}>
+                    Situation.
+                  </Box>{" "}
+                  {c.situation}
+                </Typography>
+                <Box sx={{ mt: 2, mx: "calc(-1 * var(--gutter))", borderTop: 1, borderColor: "ezra.rule" }}>
+                  <Folds
+                    items={[
+                      { title: "Our work", body: c.work },
+                      { title: "You receive", body: c.receive },
+                    ]}
+                  />
+                </Box>
+              </Box>
             </Reveal>
           ))}
         </Box>
       </Section>
+
+      {/* IV. Glossary: index cards that turn over */}
+      <Band tone="charcoal" id="glossary" sx={{ ...anchor, pb: "clamp(64px, 8vw, 104px)" }}>
+        <Head label="Terms you will hear" title="A short glossary." />
+        <GlossaryCards terms={TERMS} />
+      </Band>
 
       <Brief
         title="Seeing one of these signs?"

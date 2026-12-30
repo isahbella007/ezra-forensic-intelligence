@@ -4,7 +4,7 @@ import Typography from "@mui/material/Typography";
 import Brief from "@/components/Brief";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
-import { Big, Head, Placeholder, Rows, RuleGrid, RuleItem, Section, Split, Sticky } from "@/components/ui";
+import { Band, Big, Head, Kicker, MarkedList, Placeholder, RuleGrid, RuleItem, Section, Split, Sticky, Title } from "@/components/ui";
 import { PENDING } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -52,55 +52,46 @@ const EXPECT = [
   },
 ];
 
+const serif = "var(--font-serif), Georgia, serif";
+
 export default function AboutPage() {
   return (
     <>
       <PageHero
+        tone="green"
         label="About EZRA"
         title="An investigation firm run by an auditor."
         lede="EZRA was founded to bring the discipline of federal financial management and forensic accounting to private investigations, and to apply modern AI tools without giving up human judgment."
+        ledeBeside
       />
 
-      {/* The principal */}
+      {/* The principal: portrait and name plate held on the left, the biography on the right */}
       <Section>
         <Box
           sx={{
             display: "grid",
-            gridTemplateColumns: { xs: "1fr", md: "minmax(0, 0.8fr) minmax(0, 1.2fr)" },
-            gap: "48px clamp(40px, 6vw, 112px)",
+            gridTemplateColumns: { xs: "1fr", md: "minmax(0, 0.8fr) minmax(0, 1.6fr)" },
+            gap: "48px clamp(40px, 6vw, 96px)",
             alignItems: "start",
           }}
         >
           <Sticky>
-            <Reveal
-              sx={{
-                display: "grid",
-                placeItems: "center",
-                aspectRatio: "4 / 5",
-                maxWidth: { xs: 380, md: "none" },
-                p: 3,
-                textAlign: "center",
-                background: "linear-gradient(160deg, #ddd5c6, #c9c0ae)",
-              }}
-            >
-              <Placeholder block>[PORTRAIT OF DIDIER NGAY: ADD PHOTO]</Placeholder>
-            </Reveal>
+            <Portrait />
           </Sticky>
-
           <div>
             <Reveal>
-              <Typography variant="h2" sx={{ fontSize: "clamp(36px, 4vw, 56px)", lineHeight: 1.05 }}>
-                Didier Ngay
-              </Typography>
-              <Typography variant="overline" component="p" sx={{ mt: "12px", color: "text.secondary" }}>
-                Founder and Principal
+              <Typography sx={{ fontFamily: serif, fontSize: "clamp(26px, 2.6vw, 38px)", lineHeight: 1.25, maxWidth: "20em" }}>
+                Didier Ngay has spent fifteen years in forensic accounting and federal financial
+                management, reviewing how organizations account for public and private money and
+                where those controls fail.
               </Typography>
             </Reveal>
-
             <Reveal
+              delay={0.1}
               sx={{
                 display: "grid",
                 gap: "20px",
+                maxWidth: "38em",
                 mt: 5,
                 pt: 4,
                 borderTop: 1,
@@ -108,11 +99,6 @@ export default function AboutPage() {
                 color: "text.secondary",
               }}
             >
-              <Big sx={{ color: "text.primary" }}>
-                Didier Ngay has spent fifteen years in forensic accounting and federal financial
-                management, reviewing how organizations account for public and private money and
-                where those controls fail.
-              </Big>
               <p>
                 He served as Regional Deputy Controller at the U.S. Agency for International
                 Development mission in Accra, Ghana, where he supervised a team of 31 accountants
@@ -137,11 +123,12 @@ export default function AboutPage() {
         </Box>
       </Section>
 
-      <Section alt>
+      {/* How we work: the green band, four commitments in aligned columns */}
+      <Band>
         <Head label="How we work" title="Four commitments that apply to every matter." />
         <RuleGrid columns={{ xs: 1, sm: 2, md: 4 }}>
           {COMMITMENTS.map((c) => (
-            <RuleItem key={c.title} rows={2}>
+            <RuleItem key={c.title} rows={2} sx={{ borderColor: "rgba(245, 241, 232, 0.4)" }}>
               <Typography variant="h4">{c.title}</Typography>
               <Typography variant="body2" sx={{ mt: "14px", color: "text.secondary" }}>
                 {c.body}
@@ -149,25 +136,31 @@ export default function AboutPage() {
             </RuleItem>
           ))}
         </RuleGrid>
-      </Section>
+      </Band>
 
+      {/* What clients can expect: heading held while the four points pass */}
       <Section>
         <Split>
           <Sticky>
             <Head stack label="What clients can expect" title="Plain answers and no surprises." />
           </Sticky>
-          <Rows narrow items={EXPECT.map((e) => ({ key: e.title, title: e.title, body: e.body }))} />
+          <MarkedList marks={EXPECT.map((_, i) => String(i + 1))} items={EXPECT} />
         </Split>
       </Section>
 
+      {/* Licensing and staff: the statement's first line sits level with the heading's */}
       <Section alt>
-        <Split>
-          <Head
-            stack
-            label="Licensing and staff"
-            title="Licensed to investigate in the District of Columbia."
-          />
-          <Reveal sx={{ display: "grid", gap: "20px" }}>
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", md: "minmax(0, 0.9fr) minmax(0, 1.3fr)" },
+            columnGap: "clamp(40px, 6vw, 112px)",
+            alignItems: "baseline",
+          }}
+        >
+          <Kicker sx={{ gridColumn: { md: "1 / -1" } }}>Licensing and staff</Kicker>
+          <Title>Licensed to investigate in the District of Columbia.</Title>
+          <Reveal sx={{ display: "grid", gap: "20px", mt: { xs: 4, md: "18px" } }}>
             <Big>
               EZRA Forensic Intelligence, LLC is a licensed private detective business in the
               District of Columbia. License no. <Placeholder>{PENDING.license}</Placeholder>
@@ -184,7 +177,7 @@ export default function AboutPage() {
               </Placeholder>
             </p>
           </Reveal>
-        </Split>
+        </Box>
       </Section>
 
       <Brief
@@ -192,5 +185,31 @@ export default function AboutPage() {
         body="Tell us what you are dealing with. We will say whether we can help and how we would begin."
       />
     </>
+  );
+}
+
+/** The principal's portrait, with his name and role beneath it like a plate. */
+function Portrait() {
+  return (
+    <Reveal as="figure" sx={{ maxWidth: { xs: 340, md: "none" } }}>
+      <Box
+        sx={{
+          display: "grid",
+          placeItems: "center",
+          aspectRatio: "4 / 5",
+          p: 3,
+          textAlign: "center",
+          background: "linear-gradient(160deg, #ddd5c6, #c9c0ae)",
+        }}
+      >
+        <Placeholder block>[PORTRAIT OF DIDIER NGAY: ADD PHOTO]</Placeholder>
+      </Box>
+      <Box component="figcaption" sx={{ mt: "20px", pt: "16px", borderTop: 1, borderColor: "text.primary" }}>
+        <Typography sx={{ fontFamily: serif, fontSize: { xs: 24, md: 28 }, lineHeight: 1.15 }}>Didier Ngay</Typography>
+        <Typography variant="overline" component="p" sx={{ mt: "8px", color: "text.secondary" }}>
+          Founder and Principal
+        </Typography>
+      </Box>
+    </Reveal>
   );
 }

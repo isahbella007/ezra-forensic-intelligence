@@ -9,10 +9,12 @@ import { useState } from "react";
 
 type Props = {
   items: { q: string; a: string }[];
+  /** Show 01, 02… beside each question, with the answer lined up under the question. */
+  numbered?: boolean;
 };
 
 /** A plus sign that turns into a minus when its question is open. */
-function Plus() {
+export function Plus() {
   return (
     <Box
       aria-hidden="true"
@@ -38,12 +40,12 @@ function Plus() {
 }
 
 /** Questions that open one at a time. */
-export default function Faq({ items }: Props) {
+export default function Faq({ items, numbered = false }: Props) {
   const [open, setOpen] = useState<string | false>(false);
 
   return (
     <Box sx={{ borderTop: 1, borderColor: "text.primary" }}>
-      {items.map((f) => (
+      {items.map((f, i) => (
         <Accordion
           key={f.q}
           expanded={open === f.q}
@@ -57,11 +59,21 @@ export default function Faq({ items }: Props) {
               "&:hover": { color: "primary.main" },
             }}
           >
-            <Typography variant="h3" component="span" sx={{ fontSize: 21, lineHeight: 1.3 }}>
+            {numbered && (
+              <Typography
+                variant="overline"
+                component="span"
+                aria-hidden="true"
+                sx={{ flex: "none", width: { xs: 40, md: 72 }, pt: "6px", color: "ezra.muted", lineHeight: 1.6 }}
+              >
+                {String(i + 1).padStart(2, "0")}
+              </Typography>
+            )}
+            <Typography variant="h3" component="span" sx={{ fontSize: numbered ? { xs: 20, md: 24 } : 21, lineHeight: 1.3 }}>
               {f.q}
             </Typography>
           </AccordionSummary>
-          <AccordionDetails>
+          <AccordionDetails sx={numbered ? { pl: { xs: "40px", md: "72px" } } : undefined}>
             <Typography sx={{ maxWidth: "40em", color: "text.secondary" }}>{f.a}</Typography>
           </AccordionDetails>
         </Accordion>

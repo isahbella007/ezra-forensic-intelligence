@@ -77,7 +77,10 @@ export function Lede({ children, sx }: { children: ReactNode; sx?: Sx }) {
   );
 }
 
-/** Label + heading, with an optional lede beside it (default) or under it (stack). */
+/**
+ * Label + heading, with an optional lede beside it (default) or under it (stack).
+ * Beside: the lede's first line sits on the heading's first baseline, so the two read as one row.
+ */
 export function Head({
   label,
   title,
@@ -89,25 +92,28 @@ export function Head({
   lede?: ReactNode;
   stack?: boolean;
 }) {
-  return (
-    <Reveal
-      sx={
-        stack
-          ? { mb: "clamp(40px, 5vw, 56px)" }
-          : {
-              display: "grid",
-              gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.3fr) minmax(0, 1fr)" },
-              gap: "24px clamp(40px, 6vw, 96px)",
-              alignItems: "end",
-              mb: "clamp(48px, 6vw, 80px)",
-            }
-      }
-    >
-      <div>
+  if (stack || !lede) {
+    return (
+      <Reveal sx={{ mb: stack ? "clamp(40px, 5vw, 56px)" : "clamp(48px, 6vw, 80px)" }}>
         <Kicker>{label}</Kicker>
         <Title>{title}</Title>
-      </div>
-      {lede && <Lede sx={stack ? { mt: "20px" } : undefined}>{lede}</Lede>}
+        {lede && <Lede sx={{ mt: "20px" }}>{lede}</Lede>}
+      </Reveal>
+    );
+  }
+  return (
+    <Reveal
+      sx={{
+        display: "grid",
+        gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.3fr) minmax(0, 1fr)" },
+        columnGap: "clamp(40px, 6vw, 96px)",
+        alignItems: "baseline",
+        mb: "clamp(48px, 6vw, 80px)",
+      }}
+    >
+      <Kicker sx={{ gridColumn: { md: "1 / -1" } }}>{label}</Kicker>
+      <Title>{title}</Title>
+      <Lede sx={{ mt: { xs: "20px", md: 0 } }}>{lede}</Lede>
     </Reveal>
   );
 }
@@ -318,6 +324,146 @@ export function Placeholder({ children, block = false }: { children: ReactNode; 
       }}
     >
       {children}
+    </Box>
+  );
+}
+
+/**
+ * A dark band: deep green (default) or the homepage's charcoal, with ivory text and
+ * the palette variables switched for the subtree.
+ */
+export function Band({
+  children,
+  id,
+  tone = "green",
+  sx,
+}: {
+  children: ReactNode;
+  id?: string;
+  tone?: "green" | "charcoal";
+  sx?: Sx;
+}) {
+  return (
+    <Box
+      component="section"
+      id={id}
+      sx={[
+        {
+          py: SECTION_Y,
+          bgcolor: tone === "green" ? "primary.main" : "ezra.charcoal",
+          color: "ezra.ivory",
+          "--mui-palette-text-primary": "#f5f1e8",
+          "--mui-palette-text-secondary": "rgba(245, 241, 232, 0.74)",
+          "--mui-palette-ezra-muted": "rgba(245, 241, 232, 0.55)",
+          "--mui-palette-ezra-rule": "rgba(245, 241, 232, 0.24)",
+        },
+        ...list(sx),
+      ]}
+    >
+      <Container>{children}</Container>
+    </Box>
+  );
+}
+
+/**
+ * The list beside a green hero: a serif name, a dotted leader, a note on the right.
+ * With `href` each line jumps to its section.
+ */
+export function HeroIndex({
+  items,
+  label,
+  numerals = false,
+}: {
+  items: { name: string; note: string; href?: string }[];
+  label: string;
+  /** Notes are chapter numerals, set in the serif like the Services contents. */
+  numerals?: boolean;
+}) {
+  const line = {
+    display: "flex",
+    alignItems: "baseline",
+    gap: 1.5,
+    py: "16px",
+    color: "ezra.ivory",
+    "& .leader": { transition: "opacity 250ms" },
+    "&:hover .leader": { opacity: 1 },
+  } as const;
+  return (
+    <Box component="nav" aria-label={label} sx={{ borderTop: "1px solid rgba(245, 241, 232, 0.4)" }}>
+      <Box component="ul">
+        {items.map((it) => {
+          const inner = (
+            <>
+              <Box
+                component="span"
+                sx={{ fontFamily: "var(--font-serif), Georgia, serif", fontSize: "clamp(18px, 1.5vw, 21px)", lineHeight: 1.3 }}
+              >
+                {it.name}
+              </Box>
+              <Box
+                className="leader"
+                aria-hidden="true"
+                sx={{ flex: 1, minWidth: 24, borderBottom: "1px dotted rgba(245, 241, 232, 0.5)", opacity: 0.6, transform: "translateY(-5px)" }}
+              />
+              <Box
+                component="span"
+                sx={
+                  numerals
+                    ? { flex: "none", minWidth: 28, textAlign: "right", fontFamily: "var(--font-serif), Georgia, serif", fontSize: "clamp(18px, 1.5vw, 21px)", color: "rgba(245, 241, 232, 0.7)" }
+                    : { flex: "none", fontSize: 14, color: "rgba(245, 241, 232, 0.74)" }
+                }
+              >
+                {it.note}
+              </Box>
+            </>
+          );
+          return (
+            <Box component="li" key={it.name} sx={{ borderBottom: "1px solid rgba(245, 241, 232, 0.16)" }}>
+              {it.href ? (
+                <Link href={it.href} sx={line}>
+                  {inner}
+                </Link>
+              ) : (
+                <Box sx={line}>{inner}</Box>
+              )}
+            </Box>
+          );
+        })}
+      </Box>
+    </Box>
+  );
+}
+
+/** Ruled entries with a serif mark (numeral or number) hanging to the left of each title. */
+export function MarkedList({ items, marks }: { items: { title: string; body: string }[]; marks: string[] }) {
+  return (
+    <Box component="ol" sx={{ borderTop: 1, borderColor: "text.primary" }}>
+      {items.map((it, i) => (
+        <Reveal
+          as="li"
+          key={it.title}
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "48px minmax(0, 1fr)", md: "72px minmax(0, 1fr)" },
+            gap: "10px 0",
+            py: { xs: "28px", md: "36px" },
+            borderBottom: 1,
+            borderColor: "ezra.rule",
+          }}
+        >
+          <Box
+            component="span"
+            aria-hidden="true"
+            sx={{ gridRow: "span 2", fontFamily: "var(--font-serif), Georgia, serif", fontSize: { xs: 28, md: 36 }, lineHeight: 1, color: "ezra.muted" }}
+          >
+            {marks[i]}
+          </Box>
+          <Typography variant="h3" sx={{ fontSize: { xs: 21, md: 24 } }}>
+            {it.title}
+          </Typography>
+          <Typography sx={{ maxWidth: "34em", color: "text.secondary" }}>{it.body}</Typography>
+        </Reveal>
+      ))}
     </Box>
   );
 }

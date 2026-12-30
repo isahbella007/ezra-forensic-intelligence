@@ -4,7 +4,7 @@ import Box, { type BoxProps } from "@mui/material/Box";
 import { useEffect, useRef, useState } from "react";
 
 type RevealProps = Omit<BoxProps, "component" | "ref"> & {
-  as?: "div" | "li" | "article" | "section" | "ol" | "ul";
+  as?: "div" | "li" | "article" | "section" | "ol" | "ul" | "figure";
   delay?: number;
 };
 

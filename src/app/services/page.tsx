@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import Link from "@mui/material/Link";
 import Brief from "@/components/Brief";
+import Folds from "@/components/Folds";
 import PageHero from "@/components/PageHero";
-import Reveal from "@/components/Reveal";
-import ServiceIndex from "@/components/ServiceIndex";
-import { Big, Kicker, Section } from "@/components/ui";
+import { NUMERALS, PageLists, Spread, Spreads } from "@/components/Spread";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -14,7 +13,6 @@ export const metadata: Metadata = {
 };
 
 /* All wording on this page comes from the content PDF. Do not add to it. */
-const NUMERALS = ["I", "II", "III", "IV", "V"];
 
 const SERVICES = [
   {
@@ -147,105 +145,77 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
+        tone="green"
         label="Services"
         title="Investigations that begin with the money."
         lede="Every engagement starts with a clear question, a written scope and a fixed way of recording what we find. Five practice areas cover most of what clients bring to us."
+        aside={<Contents />}
       />
 
-      {/* Five chapters with a sticky index beside them */}
-      <Section sx={{ pt: "clamp(64px, 8vw, 104px)" }}>
-        <Box
-          sx={{
-            display: "grid",
-            gridTemplateColumns: { xs: "1fr", md: "260px minmax(0, 1fr)" },
-            gap: "48px clamp(48px, 7vw, 120px)",
-            alignItems: "start",
-          }}
-        >
-          <Box
-            sx={{
-              display: { xs: "none", md: "block" },
-              position: "sticky",
-              top: "calc(var(--header) + 40px)",
-            }}
-          >
-            <ServiceIndex items={SERVICES.map((s, i) => ({ slug: s.slug, title: s.title, numeral: NUMERALS[i] }))} />
-          </Box>
-
-          <div>
-            {SERVICES.map((s, i) => (
-              <Box
-                component="article"
-                key={s.slug}
-                id={s.slug}
-                sx={{
-                  scrollMarginTop: "calc(var(--header) + 40px)",
-                  pt: i ? "clamp(72px, 9vw, 120px)" : 0,
-                  pb: "clamp(72px, 9vw, 120px)",
-                  borderBottom: i < SERVICES.length - 1 ? 1 : 0,
-                  borderColor: "ezra.rule",
-                }}
-              >
-                <Reveal sx={{ display: "flex", alignItems: "baseline", gap: { xs: 2, sm: 3 } }}>
-                  <Box
-                    component="span"
-                    aria-hidden="true"
-                    sx={{
-                      flex: "none",
-                      minWidth: { xs: 44, sm: 72 },
-                      fontFamily: "var(--font-serif), Georgia, serif",
-                      fontSize: { xs: 36, sm: 56 },
-                      lineHeight: 1,
-                      color: "ezra.rule",
-                    }}
-                  >
-                    {NUMERALS[i]}
-                  </Box>
-                  <Typography variant="h2" sx={{ maxWidth: "14em" }}>
-                    {s.title}
-                  </Typography>
-                </Reveal>
-
-                <Reveal sx={{ pl: { sm: "96px" } }}>
-                  <Big sx={{ mt: "28px", maxWidth: "26em", color: "text.secondary" }}>{s.for}</Big>
-
-                  {/* Two ruled lists side by side, read like a schedule */}
-                  <Box
-                    sx={{
-                      display: "grid",
-                      gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
-                      gap: "40px clamp(32px, 4vw, 56px)",
-                      mt: "clamp(40px, 5vw, 56px)",
-                    }}
-                  >
-                    {s.columns.map((col) => (
-                      <div key={col.label}>
-                        <Kicker sx={{ pb: "12px", borderBottom: 1, borderColor: "text.primary" }}>{col.label}</Kicker>
-                        <Box component="ul">
-                          {col.items.map((item) => (
-                            <Typography
-                              component="li"
-                              key={item}
-                              sx={{ py: "14px", borderBottom: 1, borderColor: "ezra.rule", lineHeight: 1.5 }}
-                            >
-                              {item}
-                            </Typography>
-                          ))}
-                        </Box>
-                      </div>
-                    ))}
-                  </Box>
-                </Reveal>
-              </Box>
-            ))}
-          </div>
-        </Box>
-      </Section>
+      {/* Each practice area as an open book: a green left page, a paper right page */}
+      <Spreads>
+        {SERVICES.map((s, i) => (
+          <Spread
+            key={s.slug}
+            id={s.slug}
+            numeral={NUMERALS[i]}
+            title={s.title}
+            foot={s.for}
+            page={<PageLists columns={s.columns} />}
+            phone={<Folds items={s.columns.map((c) => ({ title: c.label, list: c.items }))} />}
+          />
+        ))}
+      </Spreads>
 
       <Brief
         title="Not sure which service fits?"
         body="Describe the situation in a few sentences. We will tell you where we would start and what it is likely to involve."
       />
     </>
+  );
+}
+
+/** The hero's contents page: title, dotted leader, chapter numeral. Each line jumps to its chapter. */
+function Contents() {
+  return (
+    <Box component="nav" aria-label="Practice areas" sx={{ borderTop: "1px solid rgba(245, 241, 232, 0.4)" }}>
+      <Box component="ol">
+        {SERVICES.map((s, i) => (
+          <Box component="li" key={s.slug} sx={{ borderBottom: "1px solid rgba(245, 241, 232, 0.16)" }}>
+            <Link
+              href={`#${s.slug}`}
+              sx={{
+                display: "flex",
+                alignItems: "baseline",
+                gap: 1.5,
+                py: "16px",
+                fontFamily: "var(--font-serif), Georgia, serif",
+                fontSize: "clamp(18px, 1.5vw, 21px)",
+                lineHeight: 1.3,
+                color: "ezra.ivory",
+                "& .leader": { transition: "opacity 250ms" },
+                "&:hover .leader": { opacity: 1 },
+              }}
+            >
+              <span>{s.title}</span>
+              <Box
+                className="leader"
+                aria-hidden="true"
+                sx={{
+                  flex: 1,
+                  minWidth: 24,
+                  borderBottom: "1px dotted rgba(245, 241, 232, 0.5)",
+                  opacity: 0.6,
+                  transform: "translateY(-5px)",
+                }}
+              />
+              <Box component="span" sx={{ flex: "none", minWidth: 28, textAlign: "right", color: "rgba(245, 241, 232, 0.7)" }}>
+                {NUMERALS[i]}
+              </Box>
+            </Link>
+          </Box>
+        ))}
+      </Box>
+    </Box>
   );
 }

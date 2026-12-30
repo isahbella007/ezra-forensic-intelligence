@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Brief from "@/components/Brief";
+import Folds from "@/components/Folds";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
-import { Big, Head, Rows, Section, Split, Sticky } from "@/components/ui";
+import { NUMERALS } from "@/components/Spread";
+import { Band, Big, Head, HeroIndex, MarkedList, RuleGrid, RuleItem, Section, Split, Sticky } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "International",
@@ -70,67 +72,56 @@ export default function InternationalPage() {
   return (
     <>
       <PageHero
+        tone="green"
         label="International matters · English and French"
         title="When the money crosses a border, so does the investigation."
         lede="We support attorneys, companies and development organizations on matters that run between the United States, West Africa and Europe."
-      >
-        <Box
-          component="ul"
-          sx={{
-            display: "grid",
-            gridTemplateColumns: { xs: "1fr", sm: "repeat(3, minmax(0, 1fr))" },
-            borderTop: 1,
-            borderColor: "ezra.rule",
-          }}
-        >
-          {REGIONS.map((r, i) => (
-            <Box
-              component="li"
-              key={r.name}
-              sx={{
-                display: "grid",
-                gap: "4px",
-                py: { xs: 2, sm: "22px" },
-                px: { xs: 0, sm: 3 },
-                borderTop: { xs: i ? 1 : 0, sm: 0 },
-                borderLeft: { xs: 0, sm: i ? 1 : 0 },
-                borderColor: { xs: "ezra.rule", sm: "ezra.rule" },
-                ...(i === 0 && { pl: 0 }),
-              }}
-            >
-              <Typography variant="h3" component="span">
-                {r.name}
-              </Typography>
-              <Typography variant="body2" component="span" sx={{ color: "text.secondary" }}>
-                {r.note}
-              </Typography>
-            </Box>
-          ))}
-        </Box>
-      </PageHero>
+        aside={<HeroIndex label="Regions" items={REGIONS.map((r) => ({ name: r.name, note: r.note }))} />}
+      />
 
-      <Section alt>
+      {/* I. What we handle: six matters in an aligned grid. Phones: rows that open on tap. */}
+      <Section>
         <Head label="What we handle" title="Cross-border work that needs one team to see the whole file." />
-        <Rows items={MATTERS.map((m) => ({ key: m.title, title: m.title, body: m.body }))} />
+        <Box sx={{ display: { xs: "none", sm: "block" } }}>
+          <RuleGrid columns={{ sm: 2, md: 3 }} sx={{ rowGap: "56px" }}>
+            {MATTERS.map((m, i) => (
+              <RuleItem key={m.title} rows={3}>
+                <Typography
+                  component="span"
+                  sx={{ fontSize: 12, fontWeight: 500, letterSpacing: "0.14em", color: "primary.main" }}
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </Typography>
+                <Typography variant="h3" sx={{ mt: "14px", fontSize: 22 }}>
+                  {m.title}
+                </Typography>
+                <Typography variant="body2" sx={{ mt: "12px", color: "text.secondary", lineHeight: 1.65 }}>
+                  {m.body}
+                </Typography>
+              </RuleItem>
+            ))}
+          </RuleGrid>
+        </Box>
+        <Box sx={{ display: { sm: "none" }, mx: "calc(-1 * var(--gutter))", borderTop: 1, borderColor: "text.primary" }}>
+          <Folds titles="serif" items={MATTERS} />
+        </Box>
       </Section>
 
-      <Section>
+      {/* II. How we work abroad: the green band, heading held while the principles pass */}
+      <Band>
         <Split>
           <Sticky>
-            <Head
-              stack
-              label="How we work abroad"
-              title="Local law decides who may do what. We plan around it."
-            />
+            <Head stack label="How we work abroad" title="Local law decides who may do what. We plan around it." />
           </Sticky>
-          <Rows narrow items={PRINCIPLES.map((p) => ({ key: p.title, title: p.title, body: p.body }))} />
+          <MarkedList marks={NUMERALS} items={PRINCIPLES} />
         </Split>
-      </Section>
+      </Band>
 
+      {/* III. Experience on the ground: one statement, set like a record */}
       <Section alt>
-        <Split>
+        <Split sx={{ alignItems: "end", rowGap: { xs: 0, md: "40px" } }}>
           <Head stack label="Experience on the ground" title="Built on work in Africa and Europe." />
-          <Reveal>
+          <Reveal sx={{ pl: { xs: 3, md: 5 }, borderLeft: "3px solid", borderColor: "primary.main", mb: "clamp(40px, 5vw, 56px)" }}>
             <Big>
               Our principal served as Regional Deputy Controller at the U.S. Agency for
               International Development mission in Accra, Ghana, responsible for financial

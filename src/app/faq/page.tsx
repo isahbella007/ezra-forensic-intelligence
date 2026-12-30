@@ -4,8 +4,7 @@ import Typography from "@mui/material/Typography";
 import Brief from "@/components/Brief";
 import Faq from "@/components/Faq";
 import PageHero from "@/components/PageHero";
-import Reveal from "@/components/Reveal";
-import { Bullets, Kicker, Section, Sticky } from "@/components/ui";
+import { Kicker, Section } from "@/components/ui";
 import { FAQS } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -27,31 +26,15 @@ const READY = [
 export default function FaqPage() {
   return (
     <>
-      <PageHero label="Frequently asked questions" title="Straight answers before you call." />
+      <PageHero
+        tone="green"
+        label="Frequently asked questions"
+        title="Straight answers before you call."
+        aside={<Checklist />}
+      />
 
-      <Section>
-        <Box
-          sx={{
-            display: "grid",
-            gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.5fr) minmax(0, 1fr)" },
-            gap: "56px clamp(40px, 6vw, 112px)",
-            alignItems: "start",
-          }}
-        >
-          <Faq items={FAQS} />
-
-          <Box component="aside">
-            <Sticky>
-              <Reveal sx={{ pt: "20px", borderTop: 1, borderColor: "text.primary" }}>
-                <Kicker>Before the first call</Kicker>
-                <Typography variant="h2" sx={{ mt: 2, mb: 3, fontSize: 26, lineHeight: 1.2 }}>
-                  Helpful to have, though not required.
-                </Typography>
-                <Bullets items={READY} sx={{ "& li": { fontSize: 15 } }} />
-              </Reveal>
-            </Sticky>
-          </Box>
-        </Box>
+      <Section alt>
+        <Faq numbered items={FAQS} />
       </Section>
 
       <Brief
@@ -59,5 +42,46 @@ export default function FaqPage() {
         body="Send a few sentences and we will reply within one business day to set up a call and prepare your quote."
       />
     </>
+  );
+}
+
+/** The hero's right column: what to have ready, set as a checklist. */
+function Checklist() {
+  return (
+    <Box component="aside" sx={{ pt: "20px", borderTop: "1px solid rgba(245, 241, 232, 0.4)" }}>
+      <Kicker>Before the first call</Kicker>
+      <Typography sx={{ mt: "12px", fontFamily: "var(--font-serif), Georgia, serif", fontSize: { xs: 22, md: 26 }, lineHeight: 1.25 }}>
+        Helpful to have, though not required.
+      </Typography>
+      <Box component="ul" sx={{ mt: 2 }}>
+        {READY.map((item) => (
+          <Typography
+            component="li"
+            key={item}
+            sx={{
+              display: "flex",
+              alignItems: "baseline",
+              gap: "14px",
+              py: "11px",
+              borderBottom: "1px solid rgba(245, 241, 232, 0.16)",
+              fontSize: 15,
+              lineHeight: 1.5,
+              color: "text.secondary",
+              // A small open box, like a form to fill in
+              "&::before": {
+                content: '""',
+                flex: "none",
+                width: 11,
+                height: 11,
+                border: "1px solid rgba(245, 241, 232, 0.6)",
+                transform: "translateY(1px)",
+              },
+            }}
+          >
+            {item}
+          </Typography>
+        ))}
+      </Box>
+    </Box>
   );
 }

@@ -15,7 +15,7 @@ type Props = {
  */
 export default function Brief({ title, body }: Props) {
   return (
-    <Box component="section" sx={{ py: "clamp(88px, 11vw, 136px)" }}>
+    <Box component="section" sx={{ pt: "clamp(64px, 8vw, 104px)", pb: "clamp(88px, 11vw, 136px)" }}>
       <Container>
         <Box
           sx={{

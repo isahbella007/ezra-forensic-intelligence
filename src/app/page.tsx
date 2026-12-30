@@ -232,21 +232,21 @@ export default function Home() {
           <Reveal
             sx={{
               display: "grid",
-              gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.3fr) minmax(0, 1fr)" },
-              gap: "32px clamp(40px, 6vw, 96px)",
-              alignItems: "end",
+              // Same four columns as the list below: heading over the first two, sentence over the last two
+              gridTemplateColumns: { xs: "1fr", md: "repeat(4, minmax(0, 1fr))" },
+              columnGap: "clamp(32px, 3vw, 40px)",
+              // The sentence's first line sits on the heading's first baseline
+              alignItems: "baseline",
             }}
           >
-            <div>
-              <Kicker sx={{ color: "rgba(245, 241, 232, 0.65)" }}>Who we work with</Kicker>
-              <Typography
-                variant="h2"
-                sx={{ mt: "28px", maxWidth: "22em", fontSize: "clamp(30px, 3.6vw, 52px)", lineHeight: 1.15 }}
-              >
-                Investigations built for the people who have to act on the findings.
-              </Typography>
-            </div>
-            <Typography sx={{ fontSize: 17, color: ivoryDim }}>
+            <Kicker sx={{ gridColumn: { md: "1 / -1" }, color: "rgba(245, 241, 232, 0.65)" }}>Who we work with</Kicker>
+            <Typography
+              variant="h2"
+              sx={{ gridColumn: { md: "span 2" }, mt: "28px", maxWidth: "22em", fontSize: "clamp(30px, 3.6vw, 52px)", lineHeight: 1.15 }}
+            >
+              Investigations built for the people who have to act on the findings.
+            </Typography>
+            <Typography sx={{ gridColumn: { md: "span 2" }, mt: { xs: "24px", md: 0 }, maxWidth: "30em", fontSize: 17, color: ivoryDim }}>
               Whether the audience is a judge, an audit committee or a federal contracting officer,
               the work product has to be accurate, documented and easy to follow.
             </Typography>

@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import ContactForm from "@/components/ContactForm";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
-import { Bullets, Kicker, Placeholder, Section } from "@/components/ui";
+import { Kicker, Placeholder, Section } from "@/components/ui";
 import { CTA, OFFICE, PENDING } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -51,70 +51,45 @@ function Block({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-const optionSx = {
-  pr: { sm: "clamp(24px, 4vw, 64px)" },
-} as const;
+const serif = "var(--font-serif), Georgia, serif";
 
 export default function ContactPage() {
   return (
     <>
       <PageHero
+        tone="green"
         label="Contact"
         title={`${CTA.label.replace("-", "\u2011")}.`}
         lede="Tell us what you are dealing with and how soon you need an answer. We reply within one business day, in English or French, and the first conversation costs nothing."
+        aside={<Options />}
       />
 
-      <Section tight id="book">
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" } }}>
-          <Reveal sx={optionSx}>
-            <Typography variant="h2" sx={{ fontSize: "clamp(28px, 2.8vw, 38px)", lineHeight: 1.15 }}>
-              Prefer to talk first?
-            </Typography>
-            <Typography sx={{ mt: "14px", maxWidth: "30em", color: "text.secondary" }}>
-              Book a free 25-minute confidential call. We listen, ask questions and tell you how we
-              would begin.
-            </Typography>
-            <Box sx={{ mt: "28px" }}>
-              <Placeholder>{PENDING.scheduling}</Placeholder>
-            </Box>
-          </Reveal>
-          <Reveal
-            sx={{
-              mt: { xs: 5, sm: 0 },
-              pt: { xs: 5, sm: 0 },
-              pl: { sm: "clamp(24px, 4vw, 64px)" },
-              borderTop: { xs: 1, sm: 0 },
-              borderLeft: { xs: 0, sm: 1 },
-              borderColor: { xs: "ezra.rule", sm: "ezra.rule" },
-            }}
-          >
-            <Typography variant="h2" sx={{ fontSize: "clamp(28px, 2.8vw, 38px)", lineHeight: 1.15 }}>
-              Want a written quote?
-            </Typography>
-            <Typography sx={{ mt: "14px", maxWidth: "30em", color: "text.secondary" }}>
-              Complete the form below. After a short call to confirm the facts, you receive a
-              written scope and fee estimate.
-            </Typography>
-          </Reveal>
-        </Box>
-      </Section>
-
+      {/* The form on a paper panel; how to reach us and what follows beside it */}
       <Section alt id="form">
         <Box
           sx={{
             display: "grid",
             gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.5fr) minmax(0, 1fr)" },
-            gap: "64px clamp(40px, 6vw, 112px)",
+            gap: "64px clamp(40px, 6vw, 96px)",
             alignItems: "start",
           }}
         >
-          <Reveal>
+          <Reveal
+            sx={{
+              mx: { xs: "calc(-1 * var(--gutter))", sm: 0 },
+              p: { xs: "36px var(--gutter)", sm: "clamp(32px, 4vw, 56px)" },
+              bgcolor: "#faf7f0",
+              borderTop: "3px solid",
+              borderColor: "primary.main",
+              boxShadow: { sm: "0 30px 60px -40px rgba(26, 26, 23, 0.35)" },
+            }}
+          >
             <ContactForm />
           </Reveal>
 
-          <Box component="aside" sx={{ display: "grid", gap: 4 }}>
+          <Box component="aside" sx={{ display: "grid", gap: 5 }}>
             <Block label="Office">
-              <Box component="address" sx={{ display: "grid", fontStyle: "normal", color: "text.primary" }}>
+              <Box component="address" sx={{ display: "grid", fontStyle: "normal", fontFamily: serif, fontSize: 19, lineHeight: 1.45, color: "text.primary" }}>
                 {OFFICE.name}
                 {OFFICE.lines.map((l) => (
                   <span key={l}>{l}</span>
@@ -136,11 +111,23 @@ export default function ContactPage() {
             </Block>
 
             <Block label="What happens next">
-              <Box component="ol" sx={{ display: "grid", gap: "12px" }}>
+              <Box component="ol">
                 {NEXT.map((n, i) => (
-                  <Box component="li" key={n} sx={{ display: "grid", gridTemplateColumns: "24px 1fr" }}>
-                    <Box component="span" sx={{ color: "ezra.muted" }}>
-                      {i + 1}.
+                  <Box
+                    component="li"
+                    key={n}
+                    sx={{
+                      display: "grid",
+                      gridTemplateColumns: "36px 1fr",
+                      alignItems: "baseline",
+                      py: "12px",
+                      borderBottom: 1,
+                      borderColor: "ezra.rule",
+                      "&:last-of-type": { borderBottom: 0 },
+                    }}
+                  >
+                    <Box component="span" aria-hidden="true" sx={{ fontFamily: serif, fontSize: 22, lineHeight: 1, color: "primary.main" }}>
+                      {i + 1}
                     </Box>
                     {n}
                   </Box>
@@ -149,11 +136,67 @@ export default function ContactPage() {
             </Block>
 
             <Block label="Helpful to have ready">
-              <Bullets items={READY} sx={{ "& li": { fontSize: 15 } }} />
+              <Box component="ul">
+                {READY.map((item) => (
+                  <Box
+                    component="li"
+                    key={item}
+                    sx={{
+                      display: "flex",
+                      alignItems: "baseline",
+                      gap: "14px",
+                      py: "9px",
+                      // A small open box, like the checklist on the FAQ page
+                      "&::before": {
+                        content: '""',
+                        flex: "none",
+                        width: 11,
+                        height: 11,
+                        border: 1,
+                        borderColor: "text.secondary",
+                        transform: "translateY(1px)",
+                      },
+                    }}
+                  >
+                    {item}
+                  </Box>
+                ))}
+              </Box>
             </Block>
           </Box>
         </Box>
       </Section>
     </>
+  );
+}
+
+/** The hero's right column: the two ways to begin. The header button lands here. */
+function Options() {
+  const row = { py: "24px", borderBottom: "1px solid rgba(245, 241, 232, 0.24)" } as const;
+  const heading = { fontFamily: serif, fontSize: "clamp(24px, 2.2vw, 30px)", lineHeight: 1.2 } as const;
+  return (
+    <Box id="book" sx={{ scrollMarginTop: "calc(var(--header) + 24px)", borderTop: "1px solid rgba(245, 241, 232, 0.4)" }}>
+      <Box sx={row}>
+        <Typography component="h2" sx={heading}>
+          Prefer to talk first?
+        </Typography>
+        <Typography sx={{ mt: "10px", color: "text.secondary" }}>
+          Book a free 25-minute confidential call. We listen, ask questions and tell you how we
+          would begin.
+        </Typography>
+        <Box sx={{ mt: 2 }}>
+          <Placeholder>{PENDING.scheduling}</Placeholder>
+        </Box>
+      </Box>
+      <Box sx={row}>
+        <Typography component="h2" sx={heading}>
+          Want a written quote?
+        </Typography>
+        <Typography sx={{ mt: "10px", color: "text.secondary" }}>
+          Complete the form below. After a short call to confirm the facts, you receive a written
+          scope and fee estimate.
+        </Typography>
+      </Box>
+    </Box>
   );
 }

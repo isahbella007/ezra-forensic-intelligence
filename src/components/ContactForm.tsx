@@ -108,15 +108,27 @@ function Choice({
 
 export default function ContactForm() {
   const [sent, setSent] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [want, setWant] = useState("call");
   const wantId = useId();
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    data.set("want", want);
-    // TODO: send `data` to EZRA (email service or CRM) once one is chosen.
-    // Until then this only shows the confirmation and nothing is delivered.
+    data.set("want", WANTS.find((w) => w.value === want)?.label ?? want);
+
+    setSending(true);
+    setFailed(false);
+    const ok = await fetch("/api/contact", { method: "POST", body: data }).then(
+      (res) => res.ok,
+      () => false,
+    );
+    setSending(false);
+    if (!ok) {
+      setFailed(true);
+      return;
+    }
     setSent(String(data.get("name") || "").split(" ")[0] || "there");
   };
 
@@ -199,8 +211,17 @@ export default function ContactForm() {
         secure way to share records once we speak.
       </Typography>
 
-      <Button type="submit" sx={{ justifySelf: "start", py: "15px", px: "26px" }}>
-        Send my request
+      {/* Spam trap: hidden from people, filled in by bots. See api/contact/route.ts. */}
+      <Box component="input" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" sx={{ display: "none" }} />
+
+      {failed && (
+        <Typography role="alert" color="error">
+          Your request was not sent. Please try again.
+        </Typography>
+      )}
+
+      <Button type="submit" disabled={sending} sx={{ justifySelf: "start", py: "15px", px: "26px" }}>
+        {sending ? "Sending…" : "Send my request"}
       </Button>
     </Box>
   );
