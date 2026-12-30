@@ -1,28 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import styles from "./Reveal.module.css";
+import Box, { type BoxProps } from "@mui/material/Box";
+import { useEffect, useRef, useState } from "react";
 
-type RevealProps = {
-  children: ReactNode;
-  delay?: number;
-  className?: string;
+type RevealProps = Omit<BoxProps, "component" | "ref"> & {
   as?: "div" | "li" | "article" | "section" | "ol" | "ul";
-  id?: string;
+  delay?: number;
 };
 
-/**
- * Fades and lifts its content into place the first time it scrolls into view.
- * Also sets data-revealed="true", so CSS inside it can start its own effects
- * if needed.
- */
-export default function Reveal({
-  children,
-  delay = 0,
-  className = "",
-  as: Tag = "div",
-  id,
-}: RevealProps) {
+/** Fades and lifts its content into place the first time it scrolls into view. */
+export default function Reveal({ as = "div", delay = 0, sx, children, ...rest }: RevealProps) {
   const ref = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -43,14 +30,22 @@ export default function Reveal({
   }, []);
 
   return (
-    <Tag
-      ref={ref as never}
-      id={id}
+    <Box
+      ref={ref}
+      component={as}
       data-revealed={visible ? "true" : "false"}
-      className={`${styles.reveal} ${visible ? styles.visible : ""} ${className}`}
-      style={{ transitionDelay: `${delay}ms` }}
+      {...rest}
+      sx={[
+        {
+          opacity: visible ? 1 : 0,
+          transform: visible ? "none" : "translateY(12px)",
+          transition: "opacity 600ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1)",
+          transitionDelay: `${delay}ms`,
+        },
+        ...(Array.isArray(sx) ? sx : [sx]),
+      ]}
     >
       {children}
-    </Tag>
+    </Box>
   );
 }

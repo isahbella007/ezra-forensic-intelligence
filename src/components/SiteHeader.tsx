@@ -1,10 +1,18 @@
 "use client";
 
-import Link from "next/link";
+import AppBar from "@mui/material/AppBar";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Drawer from "@mui/material/Drawer";
+import Link from "@mui/material/Link";
+import Toolbar from "@mui/material/Toolbar";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CTA, NAV } from "@/lib/site";
-import styles from "./SiteHeader.module.css";
+import { EDGE, HEADER } from "@/theme";
+
+/** The full navigation fits from this width up; below it, the Menu button. */
+const WIDE = "@media (min-width: 961px)";
 
 export default function SiteHeader() {
   const pathname = usePathname();
@@ -25,13 +33,6 @@ export default function SiteHeader() {
     setOpenedAt(pathname);
   }
 
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
-
   const toggle = () => {
     setOpenedAt(pathname);
     setOpen((o) => !o);
@@ -39,50 +40,119 @@ export default function SiteHeader() {
 
   return (
     <>
-      <header className={`${styles.bar} ${scrolled || open ? styles.scrolled : ""}`}>
-        <Link href="/" className={styles.brand} aria-label="EZRA Forensic Intelligence, home">
-          EZRA<span>Forensic Intelligence</span>
-        </Link>
+      <AppBar
+        position="fixed"
+        elevation={0}
+        color="transparent"
+        sx={(t) => ({
+          zIndex: t.zIndex.drawer + 1,
+          bgcolor: "rgba(245, 241, 232, 0.94)",
+          backdropFilter: "blur(10px)",
+          borderBottom: 1,
+          borderColor: scrolled || open ? "divider" : "transparent",
+          transition: "border-color 250ms",
+          color: "text.primary",
+        })}
+      >
+        <Toolbar disableGutters sx={{ minHeight: `${HEADER}px !important`, px: EDGE, gap: 5 }}>
+          <Link
+            href="/"
+            aria-label="EZRA Forensic Intelligence, home"
+            sx={{ display: "flex", alignItems: "baseline", gap: "10px" }}
+          >
+            <Box component="span" sx={{ fontSize: 17, fontWeight: 600, letterSpacing: "0.12em" }}>
+              EZRA
+            </Box>
+            <Box
+              component="span"
+              sx={{ display: { xs: "none", sm: "inline" }, fontSize: 13, color: "ezra.muted" }}
+            >
+              Forensic Intelligence
+            </Box>
+          </Link>
 
-        <nav className={styles.nav} aria-label="Main">
-          {NAV.map((item) => (
+          <Box
+            component="nav"
+            aria-label="Main"
+            sx={{ ml: "auto", display: "none", [WIDE]: { display: "flex" }, gap: 4, fontSize: 15 }}
+          >
+            {NAV.map((item) => {
+              const current = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={current ? "page" : undefined}
+                  sx={{
+                    color: current ? "text.primary" : "text.secondary",
+                    transition: "color 200ms",
+                    "&:hover": { color: "text.primary" },
+                    textDecoration: current ? "underline" : "none",
+                    textUnderlineOffset: "8px",
+                    textDecorationThickness: "1px",
+                  }}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </Box>
+
+          <Button variant="outlined" href={CTA.href} sx={{ display: "none", [WIDE]: { display: "inline-flex" } }}>
+            Free consultation
+          </Button>
+
+          <Button
+            variant="text"
+            onClick={toggle}
+            aria-expanded={open}
+            aria-controls="site-menu"
+            sx={{ [WIDE]: { display: "none" }, ml: "auto", p: "8px 0", minWidth: 0, color: "text.primary", "&:hover, &.Mui-focusVisible": { bgcolor: "transparent" } }}
+          >
+            {open ? "Close" : "Menu"}
+          </Button>
+        </Toolbar>
+      </AppBar>
+
+      <Drawer
+        id="site-menu"
+        anchor="top"
+        open={open}
+        onClose={() => setOpen(false)}
+        slotProps={{
+          paper: {
+            elevation: 0,
+            sx: {
+              top: `${HEADER}px`,
+              height: `calc(100% - ${HEADER}px)`,
+              px: "var(--gutter)",
+              pt: 3,
+              pb: 5,
+              bgcolor: "background.default",
+              display: "flex",
+              flexDirection: "column",
+              gap: 5,
+            },
+          },
+          backdrop: { sx: { bgcolor: "transparent" } },
+        }}
+      >
+        <Box component="nav" aria-label="Main">
+          {[...NAV, { href: "/contact", label: "Contact" }].map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              aria-current={pathname === item.href ? "page" : undefined}
+              onClick={() => setOpen(false)}
+              sx={{ display: "block", py: 2, fontSize: 24, fontWeight: 500, borderBottom: 1, borderColor: "divider" }}
             >
               {item.label}
             </Link>
           ))}
-        </nav>
-
-        <Link href={CTA.href} className={styles.cta}>
-          Free consultation
-        </Link>
-
-        <button
-          type="button"
-          className={styles.menuButton}
-          aria-expanded={open}
-          aria-controls="site-menu"
-          onClick={toggle}
-        >
-          {open ? "Close" : "Menu"}
-        </button>
-      </header>
-
-      <div id="site-menu" className={styles.menu} hidden={!open}>
-        <nav aria-label="Main">
-          {[...NAV, { href: "/contact", label: "Contact" }].map((item) => (
-            <Link key={item.href} href={item.href}>
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <Link href={CTA.href} className={styles.menuCta}>
+        </Box>
+        <Button href={CTA.href} onClick={() => setOpen(false)} sx={{ alignSelf: "flex-start" }}>
           {CTA.label}
-        </Link>
-      </div>
+        </Button>
+      </Drawer>
     </>
   );
 }

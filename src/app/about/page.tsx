@@ -1,31 +1,19 @@
 import type { Metadata } from "next";
+import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
 import Brief from "@/components/Brief";
-import { Bullets, Head, Rows, Section, kit } from "@/components/kit";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
+import { Big, Head, Placeholder, Rows, RuleGrid, RuleItem, Section, Split, Sticky } from "@/components/ui";
 import { PENDING } from "@/lib/site";
-import styles from "./about.module.css";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "EZRA Forensic Intelligence is led by Didier Ngay, MS Forensic Accounting, CFE, CDFM, PMP, with fifteen years in forensic accounting and federal financial management.",
+    "EZRA was founded to bring the discipline of federal financial management and forensic accounting to private investigations, and to apply modern AI tools without giving up human judgment.",
 };
 
-const FACTS = [
-  { value: "15", label: "years in forensic accounting & federal finance" },
-  { value: "31", label: "accountants led at USAID, Accra" },
-  { value: "6", label: "countries in his regional portfolio" },
-  { value: "EN / FR", label: "works in English and French" },
-];
-
-const CREDENTIALS = [
-  "Master of Science, Forensic Accounting",
-  "Certified Fraud Examiner (CFE)",
-  "Certified Defense Financial Manager (CDFM)",
-  "Project Management Professional (PMP)",
-];
-
+/* All wording on this page comes from the content PDF. Do not add to it. */
 const COMMITMENTS = [
   {
     title: "Independence",
@@ -48,7 +36,7 @@ const COMMITMENTS = [
 const EXPECT = [
   {
     title: "A reply within one business day",
-    body: "Every inquiry is read by the principal, who proposes a time for your free 25-minute call.",
+    body: "Every inquiry is read by the principal, who proposes a time to talk.",
   },
   {
     title: "A written scope before any work",
@@ -75,38 +63,56 @@ export default function AboutPage() {
 
       {/* The principal */}
       <Section>
-        <div className={styles.profile}>
-          <div className={kit.sticky}>
-            <Reveal>
-              <div className={styles.photo}>
-                <span>Portrait of Didier Ngay</span>
-                <span>Photo to come</span>
-              </div>
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", md: "minmax(0, 0.8fr) minmax(0, 1.2fr)" },
+            gap: "48px clamp(40px, 6vw, 112px)",
+            alignItems: "start",
+          }}
+        >
+          <Sticky>
+            <Reveal
+              sx={{
+                display: "grid",
+                placeItems: "center",
+                aspectRatio: "4 / 5",
+                maxWidth: { xs: 380, md: "none" },
+                p: 3,
+                textAlign: "center",
+                background: "linear-gradient(160deg, #ddd5c6, #c9c0ae)",
+              }}
+            >
+              <Placeholder block>[PORTRAIT OF DIDIER NGAY: ADD PHOTO]</Placeholder>
             </Reveal>
-          </div>
+          </Sticky>
 
           <div>
             <Reveal>
-              <p className={kit.label}>The principal</p>
-              <h2 className={kit.title}>Didier Ngay</h2>
-              <p className={styles.role}>Founder and Principal · MS · CFE · CDFM · PMP</p>
+              <Typography variant="h2" sx={{ fontSize: "clamp(36px, 4vw, 56px)", lineHeight: 1.05 }}>
+                Didier Ngay
+              </Typography>
+              <Typography variant="overline" component="p" sx={{ mt: "12px", color: "text.secondary" }}>
+                Founder and Principal
+              </Typography>
             </Reveal>
 
-            <Reveal as="ul" className={styles.facts}>
-              {FACTS.map((f) => (
-                <li key={f.label}>
-                  <span className={styles.factValue}>{f.value}</span>
-                  <span className={styles.factLabel}>{f.label}</span>
-                </li>
-              ))}
-            </Reveal>
-
-            <Reveal className={styles.bio}>
-              <p className={kit.big}>
+            <Reveal
+              sx={{
+                display: "grid",
+                gap: "20px",
+                mt: 5,
+                pt: 4,
+                borderTop: 1,
+                borderColor: "text.primary",
+                color: "text.secondary",
+              }}
+            >
+              <Big sx={{ color: "text.primary" }}>
                 Didier Ngay has spent fifteen years in forensic accounting and federal financial
                 management, reviewing how organizations account for public and private money and
                 where those controls fail.
-              </p>
+              </Big>
               <p>
                 He served as Regional Deputy Controller at the U.S. Agency for International
                 Development mission in Accra, Ghana, where he supervised a team of 31 accountants
@@ -121,52 +127,70 @@ export default function AboutPage() {
                 large language models to trace accounting entries and support month-end close.
               </p>
               <p>
-                He provides expert witness testimony in forensic accounting matters and works in
-                English and French.
+                Didier holds a Master of Science in Forensic Accounting, and the Certified Fraud
+                Examiner, Certified Defense Financial Manager and Project Management Professional
+                credentials. He provides expert witness testimony in forensic accounting matters
+                and works in English and French.
               </p>
             </Reveal>
-
-            <Reveal className={styles.creds}>
-              <h3 className={styles.credLabel}>Credentials</h3>
-              <Bullets items={CREDENTIALS} />
-            </Reveal>
           </div>
-        </div>
+        </Box>
       </Section>
 
       <Section alt>
         <Head label="How we work" title="Four commitments that apply to every matter." />
-        <Rows items={COMMITMENTS.map((c) => ({ key: c.title, title: c.title, body: c.body }))} />
+        <RuleGrid columns={{ xs: 1, sm: 2, md: 4 }}>
+          {COMMITMENTS.map((c) => (
+            <RuleItem key={c.title} rows={2}>
+              <Typography variant="h4">{c.title}</Typography>
+              <Typography variant="body2" sx={{ mt: "14px", color: "text.secondary" }}>
+                {c.body}
+              </Typography>
+            </RuleItem>
+          ))}
+        </RuleGrid>
       </Section>
 
       <Section>
-        <div className={kit.split}>
-          <div className={kit.sticky}>
+        <Split>
+          <Sticky>
             <Head stack label="What clients can expect" title="Plain answers and no surprises." />
-          </div>
-          <Rows items={EXPECT.map((e) => ({ key: e.title, title: e.title, body: e.body }))} />
-        </div>
+          </Sticky>
+          <Rows narrow items={EXPECT.map((e) => ({ key: e.title, title: e.title, body: e.body }))} />
+        </Split>
       </Section>
 
-      <Section alt tight>
-        <div className={kit.split}>
-          <Head stack label="Licensing and staff" title="Licensed to investigate in the District of Columbia." />
-          <Reveal className={styles.license}>
-            <p>
+      <Section alt>
+        <Split>
+          <Head
+            stack
+            label="Licensing and staff"
+            title="Licensed to investigate in the District of Columbia."
+          />
+          <Reveal sx={{ display: "grid", gap: "20px" }}>
+            <Big>
               EZRA Forensic Intelligence, LLC is a licensed private detective business in the
-              District of Columbia. License no. <span className="placeholder">{PENDING.license}</span>
+              District of Columbia. License no. <Placeholder>{PENDING.license}</Placeholder>
+            </Big>
+            <p>
+              <Placeholder block>
+                [QUALIFIED REPRESENTATIVE: name and license number of the licensed private
+                detective who manages field operations]
+              </Placeholder>
             </p>
             <p>
-              <span className="placeholder">[QUALIFIED REPRESENTATIVE: name and license number]</span>
-            </p>
-            <p>
-              <span className="placeholder">[ADVISORS AND PARTNER FIRMS: names, credentials, roles]</span>
+              <Placeholder block>
+                [ADVISORS AND PARTNER FIRMS: add names, credentials and roles once confirmed]
+              </Placeholder>
             </p>
           </Reveal>
-        </div>
+        </Split>
       </Section>
 
-      <Brief title="Start with a confidential call." />
+      <Brief
+        title="Start with a confidential conversation."
+        body="Tell us what you are dealing with. We will say whether we can help and how we would begin."
+      />
     </>
   );
 }

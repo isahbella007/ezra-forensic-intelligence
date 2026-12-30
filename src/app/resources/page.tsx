@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
 import Brief from "@/components/Brief";
-import { Bullets, Head, Rows, Section, kit } from "@/components/kit";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
-import styles from "./resources.module.css";
+import { Bullets, Head, RuleGrid, RuleItem, Section, Split, Sticky } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Resources",
   description:
-    "Warning signs of financial fraud, the first 48 hours after you suspect it, illustrative engagements and a short glossary.",
+    "A practical guide for organizations, attorneys and families who suspect that money is not where it should be.",
 };
+
+/* All wording on this page comes from the content PDF. Do not add to it. */
 
 const SIGN_GROUPS = [
   {
@@ -67,7 +70,7 @@ const STEPS = [
   },
   {
     title: "Call us for a confidential assessment",
-    body: "Use your free 25-minute call. We will tell you what to preserve, what to collect and whether a deeper investigation makes sense.",
+    body: "We will tell you what to preserve, what to collect and whether a deeper investigation makes sense.",
   },
 ];
 
@@ -125,8 +128,6 @@ const TERMS = [
   },
 ];
 
-const JUMPS = ["Warning signs", "The first 48 hours", "Illustrative cases", "Glossary"];
-
 export default function ResourcesPage() {
   return (
     <>
@@ -134,97 +135,132 @@ export default function ResourcesPage() {
         label="Resources"
         title="What to look for, and what to do first."
         lede="A practical guide for organizations, attorneys and families who suspect that money is not where it should be."
-      >
-        <nav className={kit.jump} aria-label="On this page">
-          {JUMPS.map((label, i) => (
-            <a key={label} href={`#r${i + 1}`}>
-              {label}
-            </a>
-          ))}
-        </nav>
-      </PageHero>
+      />
 
       {/* Warning signs */}
-      <Section id="r1">
+      <Section>
         <Head
           label="Warning signs"
           title="Patterns that come up again and again."
           lede="None of these proves wrongdoing. Each one is a reason to ask a question while the records still exist."
         />
-        <div className={styles.groups}>
+        <RuleGrid columns={{ xs: 1, md: 3 }} sx={{ gap: "48px clamp(32px, 4vw, 56px)" }}>
           {SIGN_GROUPS.map((g) => (
-            <Reveal key={g.title} className={styles.group}>
-              <h3 className={styles.groupTitle}>{g.title}</h3>
+            <RuleItem key={g.title} rows={2}>
+              <Typography variant="h3" sx={{ mb: "20px" }}>
+                {g.title}
+              </Typography>
               <Bullets items={g.items} />
-            </Reveal>
+            </RuleItem>
           ))}
-        </div>
+        </RuleGrid>
       </Section>
 
       {/* The first 48 hours */}
-      <Section alt id="r2">
-        <div className={kit.split}>
-          <div className={kit.sticky}>
+      <Section alt>
+        <Split>
+          <Sticky>
             <Head
               stack
               label="If you suspect fraud"
-              title="The first 48 hours."
-              lede="Six steps that protect the evidence. What you do early often decides what can be proved later. This is general guidance, not legal advice."
+              title="The first 48 hours: six steps that protect the evidence."
+              lede="What you do early often decides what can be proved later. This is general guidance, not legal advice."
             />
-          </div>
-          <Rows items={STEPS.map((s) => ({ key: s.title, title: s.title, body: s.body }))} />
-        </div>
+          </Sticky>
+          <Box component="ol" sx={{ borderTop: 1, borderColor: "text.primary" }}>
+            {STEPS.map((step, i) => (
+              <Reveal
+                as="li"
+                key={step.title}
+                sx={{
+                  display: "grid",
+                  gridTemplateColumns: { xs: "1fr", sm: "88px minmax(0, 1fr)" },
+                  gap: "6px 32px",
+                  py: "28px",
+                  borderBottom: 1,
+                  borderColor: "ezra.rule",
+                }}
+              >
+                <Typography
+                  variant="overline"
+                  component="span"
+                  sx={{ gridRow: { sm: "span 2" }, pt: { sm: "4px" }, color: "ezra.muted", letterSpacing: "0.14em" }}
+                >
+                  Step {i + 1}
+                </Typography>
+                <Typography variant="h3">{step.title}</Typography>
+                <Typography sx={{ color: "text.secondary" }}>{step.body}</Typography>
+              </Reveal>
+            ))}
+          </Box>
+        </Split>
       </Section>
 
       {/* Illustrative engagements */}
-      <Section id="r3">
+      <Section>
         <Head
           label="Illustrative engagements"
           title="What the work looks like in practice."
           lede="These scenarios are built from common fact patterns. They are not descriptions of past clients."
         />
-        <ol className={styles.cases}>
-          {CASES.map((c, i) => (
-            <Reveal as="li" key={c.title} className={styles.case}>
-              <div className={styles.caseHead}>
-                <span className={styles.caseNum}>{String(i + 1).padStart(2, "0")}</span>
-                <h3 className={styles.caseTitle}>{c.title}</h3>
-                <span className={styles.tag}>Illustrative</span>
-              </div>
-              <dl className={styles.caseBody}>
-                <div>
-                  <dt>Situation</dt>
-                  <dd>{c.situation}</dd>
-                </div>
-                <div>
-                  <dt>Our work</dt>
-                  <dd>{c.work}</dd>
-                </div>
-                <div>
-                  <dt>You receive</dt>
-                  <dd>{c.receive}</dd>
-                </div>
-              </dl>
-            </Reveal>
+        <RuleGrid component="ol" columns={{ xs: 1, md: 3 }} sx={{ gap: "48px clamp(32px, 4vw, 56px)" }}>
+          {CASES.map((c) => (
+            <RuleItem key={c.title} rows={4}>
+              <Typography variant="h4">{c.title}</Typography>
+              <Typography variant="body2" sx={{ mt: "18px", color: "text.secondary" }}>
+                <Box component="strong" sx={{ fontWeight: 600, color: "text.primary" }}>
+                  Situation.
+                </Box>{" "}
+                {c.situation}
+              </Typography>
+              {[
+                ["Our work", c.work],
+                ["You receive", c.receive],
+              ].map(([label, text]) => (
+                <Box key={label} sx={{ mt: "20px", pt: 2, borderTop: 1, borderColor: "ezra.rule" }}>
+                  <Typography variant="overline" component="p" sx={{ color: "text.secondary", letterSpacing: "0.14em" }}>
+                    {label}
+                  </Typography>
+                  <Typography variant="body2" sx={{ mt: 1, color: "text.secondary" }}>
+                    {text}
+                  </Typography>
+                </Box>
+              ))}
+            </RuleItem>
           ))}
-        </ol>
+        </RuleGrid>
       </Section>
 
       {/* Glossary */}
-      <Section alt id="r4">
+      <Section alt>
         <Head label="Terms you will hear" title="A short glossary." />
-        <dl className={styles.terms}>
+        <Box
+          component="dl"
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
+            columnGap: "clamp(40px, 6vw, 96px)",
+            borderTop: 1,
+            borderColor: "text.primary",
+          }}
+        >
           {TERMS.map((t) => (
-            <Reveal key={t.term} className={styles.term}>
-              <dt>{t.term}</dt>
-              <dd>{t.def}</dd>
+            <Reveal key={t.term} sx={{ py: 3, borderBottom: 1, borderColor: "ezra.rule" }}>
+              <Typography variant="h3" component="dt">
+                {t.term}
+              </Typography>
+              <Typography variant="body2" component="dd" sx={{ mt: 1, color: "text.secondary" }}>
+                {t.def}
+              </Typography>
             </Reveal>
           ))}
-        </dl>
-        <p className={styles.note}>The guidance on this page is general information, not legal advice.</p>
+        </Box>
       </Section>
 
-      <Brief title="Seeing one of these signs?" placeholder="Describe what you found…" />
+      <Brief
+        title="Seeing one of these signs?"
+        body="Describe what you found. We will tell you what to preserve and whether an investigation is worth the cost."
+      />
     </>
   );
 }

@@ -1,21 +1,26 @@
 import type { Metadata } from "next";
+import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
+import type { ReactNode } from "react";
 import ContactForm from "@/components/ContactForm";
-import { Bullets, Section, kit } from "@/components/kit";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
-import { OFFICE, PENDING } from "@/lib/site";
-import styles from "./contact.module.css";
+import { Bullets, Kicker, Placeholder, Section } from "@/components/ui";
+import { CTA, OFFICE, PENDING } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Book a free 25-minute consultation with EZRA Forensic Intelligence, or send a few sentences about what you are seeing.",
+    "Tell us what you are dealing with and how soon you need an answer. We reply within one business day, in English or French, and the first conversation costs nothing.",
 };
 
+/* All wording on this page comes from the content PDF. Do not add to it.
+   Agreed changes: the free 25-minute consultation replaces "Get a quote or
+   book a call" and the 20-minute call; the link to pricing is left out. */
 const NEXT = [
-  "We reply within one business day to set up your free 25-minute call.",
+  "We reply within one business day to set a call.",
   "On the call we listen, ask questions and tell you if we can help.",
-  "You receive a written scope, an estimate and a timeline. There is no obligation to proceed.",
+  "You receive a written scope, a fee estimate and a timeline. There is no obligation to proceed.",
   "If you proceed, an engagement letter sets the terms, and work begins.",
 ];
 
@@ -26,91 +31,128 @@ const READY = [
   "Your attorney's name, if you have one",
 ];
 
+/** One block of the sidebar: a label under a dark rule. */
+function Block({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <Reveal
+      sx={{
+        display: "grid",
+        gap: 1,
+        pt: "20px",
+        borderTop: 1,
+        borderColor: "text.primary",
+        fontSize: 15,
+        color: "text.secondary",
+      }}
+    >
+      <Kicker sx={{ mb: "4px" }}>{label}</Kicker>
+      {children}
+    </Reveal>
+  );
+}
+
+const optionSx = {
+  pr: { sm: "clamp(24px, 4vw, 64px)" },
+} as const;
+
 export default function ContactPage() {
   return (
     <>
       <PageHero
         label="Contact"
-        title="Book a free consultation."
-        lede="Tell us what you are dealing with and how soon you need an answer. We reply within one business day. Your first call is free, takes 25 minutes and is held in English."
+        title={`${CTA.label.replace("-", "\u2011")}.`}
+        lede="Tell us what you are dealing with and how soon you need an answer. We reply within one business day, in English or French, and the first conversation costs nothing."
       />
 
       <Section tight id="book">
-        <div className={styles.options}>
-          <Reveal className={styles.option}>
-            <p className={kit.label}>Talk first</p>
-            <h2 className={styles.optionTitle}>Book a free 25-minute call.</h2>
-            <p className={styles.optionBody}>
-              A confidential call, in English. We listen, ask questions and tell you how we would
-              begin. There is no charge and no obligation.
-            </p>
-            <p className={styles.schedule}>
-              <span className="placeholder">{PENDING.scheduling}</span>
-            </p>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" } }}>
+          <Reveal sx={optionSx}>
+            <Typography variant="h2" sx={{ fontSize: "clamp(28px, 2.8vw, 38px)", lineHeight: 1.15 }}>
+              Prefer to talk first?
+            </Typography>
+            <Typography sx={{ mt: "14px", maxWidth: "30em", color: "text.secondary" }}>
+              Book a free 25-minute confidential call. We listen, ask questions and tell you how we
+              would begin.
+            </Typography>
+            <Box sx={{ mt: "28px" }}>
+              <Placeholder>{PENDING.scheduling}</Placeholder>
+            </Box>
           </Reveal>
-          <Reveal className={styles.option}>
-            <p className={kit.label}>Write first</p>
-            <h2 className={styles.optionTitle}>Send us a few sentences.</h2>
-            <p className={styles.optionBody}>
-              Use the form below. After a short call to confirm the facts, you receive a written
-              scope and estimate.
-            </p>
-            <a href="#form" className={kit.link}>
-              Go to the form <span aria-hidden="true">↓</span>
-            </a>
+          <Reveal
+            sx={{
+              mt: { xs: 5, sm: 0 },
+              pt: { xs: 5, sm: 0 },
+              pl: { sm: "clamp(24px, 4vw, 64px)" },
+              borderTop: { xs: 1, sm: 0 },
+              borderLeft: { xs: 0, sm: 1 },
+              borderColor: { xs: "ezra.rule", sm: "ezra.rule" },
+            }}
+          >
+            <Typography variant="h2" sx={{ fontSize: "clamp(28px, 2.8vw, 38px)", lineHeight: 1.15 }}>
+              Want a written quote?
+            </Typography>
+            <Typography sx={{ mt: "14px", maxWidth: "30em", color: "text.secondary" }}>
+              Complete the form below. After a short call to confirm the facts, you receive a
+              written scope and fee estimate.
+            </Typography>
           </Reveal>
-        </div>
+        </Box>
       </Section>
 
       <Section alt id="form">
-        <div className={styles.layout}>
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.5fr) minmax(0, 1fr)" },
+            gap: "64px clamp(40px, 6vw, 112px)",
+            alignItems: "start",
+          }}
+        >
           <Reveal>
-            <p className={kit.label}>Request form</p>
-            <h2 className={`${kit.title} ${styles.formTitle}`}>Tell us what you are seeing.</h2>
             <ContactForm />
           </Reveal>
 
-          <aside className={styles.aside}>
-            <Reveal className={styles.block}>
-              <h3 className={styles.blockLabel}>Office</h3>
-              <address>
+          <Box component="aside" sx={{ display: "grid", gap: 4 }}>
+            <Block label="Office">
+              <Box component="address" sx={{ display: "grid", fontStyle: "normal", color: "text.primary" }}>
                 {OFFICE.name}
                 {OFFICE.lines.map((l) => (
                   <span key={l}>{l}</span>
                 ))}
-              </address>
-              <p className={styles.muted}>Meetings by appointment.</p>
-            </Reveal>
+              </Box>
+              <Typography sx={{ fontSize: 14, color: "ezra.muted" }}>Meetings by appointment.</Typography>
+            </Block>
 
-            <Reveal className={styles.block}>
-              <h3 className={styles.blockLabel}>Reach us directly</h3>
+            <Block label="Reach us directly">
               <p>
-                <span className="placeholder">{PENDING.email}</span>
+                <Placeholder>{PENDING.email}</Placeholder>
               </p>
               <p>
-                <span className="placeholder">{PENDING.phone}</span>
+                <Placeholder>{PENDING.phone}</Placeholder>
               </p>
-              <p className={styles.muted}>Eastern Time. International callers welcome.</p>
-            </Reveal>
+              <Typography sx={{ fontSize: 14, color: "ezra.muted" }}>
+                Eastern Time. International callers welcome.
+              </Typography>
+            </Block>
 
-            <Reveal className={styles.block}>
-              <h3 className={styles.blockLabel}>What happens next</h3>
-              <ol className={styles.next}>
+            <Block label="What happens next">
+              <Box component="ol" sx={{ display: "grid", gap: "12px" }}>
                 {NEXT.map((n, i) => (
-                  <li key={n}>
-                    <span>{i + 1}</span>
+                  <Box component="li" key={n} sx={{ display: "grid", gridTemplateColumns: "24px 1fr" }}>
+                    <Box component="span" sx={{ color: "ezra.muted" }}>
+                      {i + 1}.
+                    </Box>
                     {n}
-                  </li>
+                  </Box>
                 ))}
-              </ol>
-            </Reveal>
+              </Box>
+            </Block>
 
-            <Reveal className={styles.block}>
-              <h3 className={styles.blockLabel}>Helpful to have ready</h3>
-              <Bullets items={READY} className={styles.ready} />
-            </Reveal>
-          </aside>
-        </div>
+            <Block label="Helpful to have ready">
+              <Bullets items={READY} sx={{ "& li": { fontSize: 15 } }} />
+            </Block>
+          </Box>
+        </Box>
       </Section>
     </>
   );

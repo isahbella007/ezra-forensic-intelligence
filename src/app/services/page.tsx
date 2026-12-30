@@ -1,23 +1,25 @@
 import type { Metadata } from "next";
+import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
 import Brief from "@/components/Brief";
-import { Bullets, Section, kit } from "@/components/kit";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
-import { pad } from "@/lib/site";
-import styles from "./services.module.css";
+import ServiceIndex from "@/components/ServiceIndex";
+import { Big, Kicker, Section } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Forensic accounting investigations, AI-assisted evidence analysis, deepfake verification, due diligence and expert witness testimony.",
+    "Every engagement starts with a clear question, a written scope and a fixed way of recording what we find. Five practice areas cover most of what clients bring to us.",
 };
+
+/* All wording on this page comes from the content PDF. Do not add to it. */
+const NUMERALS = ["I", "II", "III", "IV", "V"];
 
 const SERVICES = [
   {
     slug: "forensic-accounting",
-    short: "Forensic accounting",
     title: "Forensic accounting investigations",
-    quote: "Invoices from one vendor keep landing just under the approval limit.",
     for: "For suspected fraud, misappropriation and financial misconduct.",
     columns: [
       {
@@ -43,9 +45,7 @@ const SERVICES = [
   },
   {
     slug: "ai-analysis",
-    short: "AI-assisted analysis",
     title: "AI-assisted evidence analysis",
-    quote: "We have years of ledgers and emails. Nobody can read them all.",
     for: "For large record sets that are too big to read line by line.",
     columns: [
       {
@@ -70,9 +70,7 @@ const SERVICES = [
   },
   {
     slug: "deepfake-verification",
-    short: "Deepfake verification",
     title: "Deepfake and digital media verification",
-    quote: "Finance wired funds after a call that sounded exactly like our CEO.",
     for: "For audio, video, images and documents whose authenticity is in doubt.",
     columns: [
       {
@@ -96,9 +94,7 @@ const SERVICES = [
   },
   {
     slug: "due-diligence",
-    short: "Due diligence",
     title: "Due diligence and open-source intelligence",
-    quote: "Who really owns the company we are about to sign with?",
     for: "For decisions about people and companies you do not yet know well.",
     columns: [
       {
@@ -122,9 +118,7 @@ const SERVICES = [
   },
   {
     slug: "expert-witness",
-    short: "Expert witness",
     title: "Expert witness testimony",
-    quote: "Our case turns on the financial evidence. We need an expert.",
     for: "For disputes that turn on financial evidence and need a qualified, independent voice.",
     columns: [
       {
@@ -156,43 +150,101 @@ export default function ServicesPage() {
         label="Services"
         title="Investigations that begin with the money."
         lede="Every engagement starts with a clear question, a written scope and a fixed way of recording what we find. Five practice areas cover most of what clients bring to us."
-      >
-        <nav className={kit.jump} aria-label="Services on this page">
-          {SERVICES.map((s) => (
-            <a key={s.slug} href={`#${s.slug}`}>
-              {s.short}
-            </a>
-          ))}
-        </nav>
-      </PageHero>
+      />
 
-      {SERVICES.map((s, i) => (
-        <Section key={s.slug} id={s.slug} alt={i % 2 === 1}>
-          <div className={styles.service}>
-            <Reveal className={styles.side}>
-              <p className={kit.label}>
-                {pad(i + 1)} / {pad(SERVICES.length)}
-              </p>
-              <h2 className={kit.title}>{s.title}</h2>
-              <p className={styles.for}>{s.for}</p>
-              <blockquote className={styles.quote}>&ldquo;{s.quote}&rdquo;</blockquote>
-            </Reveal>
+      {/* Five chapters with a sticky index beside them */}
+      <Section sx={{ pt: "clamp(64px, 8vw, 104px)" }}>
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", md: "260px minmax(0, 1fr)" },
+            gap: "48px clamp(48px, 7vw, 120px)",
+            alignItems: "start",
+          }}
+        >
+          <Box
+            sx={{
+              display: { xs: "none", md: "block" },
+              position: "sticky",
+              top: "calc(var(--header) + 40px)",
+            }}
+          >
+            <ServiceIndex items={SERVICES.map((s, i) => ({ slug: s.slug, title: s.title, numeral: NUMERALS[i] }))} />
+          </Box>
 
-            <div className={styles.columns}>
-              {s.columns.map((col) => (
-                <Reveal key={col.label}>
-                  <h3 className={styles.colLabel}>{col.label}</h3>
-                  <Bullets items={col.items} />
+          <div>
+            {SERVICES.map((s, i) => (
+              <Box
+                component="article"
+                key={s.slug}
+                id={s.slug}
+                sx={{
+                  scrollMarginTop: "calc(var(--header) + 40px)",
+                  pt: i ? "clamp(72px, 9vw, 120px)" : 0,
+                  pb: "clamp(72px, 9vw, 120px)",
+                  borderBottom: i < SERVICES.length - 1 ? 1 : 0,
+                  borderColor: "ezra.rule",
+                }}
+              >
+                <Reveal sx={{ display: "flex", alignItems: "baseline", gap: { xs: 2, sm: 3 } }}>
+                  <Box
+                    component="span"
+                    aria-hidden="true"
+                    sx={{
+                      flex: "none",
+                      minWidth: { xs: 44, sm: 72 },
+                      fontFamily: "var(--font-serif), Georgia, serif",
+                      fontSize: { xs: 36, sm: 56 },
+                      lineHeight: 1,
+                      color: "ezra.rule",
+                    }}
+                  >
+                    {NUMERALS[i]}
+                  </Box>
+                  <Typography variant="h2" sx={{ maxWidth: "14em" }}>
+                    {s.title}
+                  </Typography>
                 </Reveal>
-              ))}
-            </div>
+
+                <Reveal sx={{ pl: { sm: "96px" } }}>
+                  <Big sx={{ mt: "28px", maxWidth: "26em", color: "text.secondary" }}>{s.for}</Big>
+
+                  {/* Two ruled lists side by side, read like a schedule */}
+                  <Box
+                    sx={{
+                      display: "grid",
+                      gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
+                      gap: "40px clamp(32px, 4vw, 56px)",
+                      mt: "clamp(40px, 5vw, 56px)",
+                    }}
+                  >
+                    {s.columns.map((col) => (
+                      <div key={col.label}>
+                        <Kicker sx={{ pb: "12px", borderBottom: 1, borderColor: "text.primary" }}>{col.label}</Kicker>
+                        <Box component="ul">
+                          {col.items.map((item) => (
+                            <Typography
+                              component="li"
+                              key={item}
+                              sx={{ py: "14px", borderBottom: 1, borderColor: "ezra.rule", lineHeight: 1.5 }}
+                            >
+                              {item}
+                            </Typography>
+                          ))}
+                        </Box>
+                      </div>
+                    ))}
+                  </Box>
+                </Reveal>
+              </Box>
+            ))}
           </div>
-        </Section>
-      ))}
+        </Box>
+      </Section>
 
       <Brief
         title="Not sure which service fits?"
-        placeholder="Describe the situation in a few sentences…"
+        body="Describe the situation in a few sentences. We will tell you where we would start and what it is likely to involve."
       />
     </>
   );

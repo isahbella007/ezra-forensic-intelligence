@@ -1,8 +1,10 @@
 "use client";
 
-import Link from "next/link";
+import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
 import { useEffect, useRef } from "react";
-import styles from "./ServiceRail.module.css";
+import { TextLink } from "@/components/ui";
+import { EDGE, HEADER } from "@/theme";
 
 // Wording from the content document. Do not edit.
 const SERVICES = [
@@ -92,39 +94,118 @@ export default function ServiceRail() {
     };
   }, []);
 
+  const serif = "var(--font-serif), Georgia, serif";
+  const column = { flex: "none", display: "flex", flexDirection: "column" } as const;
+  const panel = {
+    ...column,
+    width: { xs: "auto", md: "min(500px, 40vw)" },
+    p: { xs: "32px 0 0", md: "8px 56px 8px 40px" },
+    mt: { xs: "40px", md: 0 },
+    borderLeft: { md: 1 },
+    borderTop: { xs: 1, md: 0 },
+    borderColor: { xs: "ezra.rule", md: "ezra.rule" },
+  } as const;
+
   return (
-    <section id="services" ref={sectionRef} className={styles.rail} aria-label="Practice areas">
-      <div className={styles.sticky}>
-        <div ref={trackRef} className={styles.track}>
-          <div className={styles.intro}>
-            <p className={styles.kicker}>What we do</p>
-            <h2 className={styles.introTitle}>Five practice areas, one evidence trail.</h2>
-            <p className={styles.cue} aria-hidden="true">
-              <span>→</span>
-            </p>
-          </div>
+    <Box
+      component="section"
+      id="services"
+      ref={sectionRef}
+      aria-label="Practice areas"
+      sx={{
+        position: "relative",
+        bgcolor: "background.default",
+        '&[data-pinned="true"] .rail-sticky': {
+          position: "sticky",
+          top: 0,
+          height: "100vh",
+          overflow: "hidden",
+          display: "flex",
+          alignItems: "center",
+        },
+        '&[data-pinned="true"] .rail-progress': { display: "block" },
+      }}
+    >
+      <Box className="rail-sticky" sx={{ position: "relative" }}>
+        <Box
+          ref={trackRef}
+          sx={{
+            display: "flex",
+            flexDirection: { xs: "column", md: "row" },
+            alignItems: "stretch",
+            willChange: "transform",
+            p: { xs: "88px var(--gutter)", md: `${HEADER + 32}px 0 72px` },
+            pl: { md: EDGE.replace("100%", "100vw") },
+          }}
+        >
+          <Box
+            sx={{
+              ...column,
+              justifyContent: "center",
+              width: { xs: "auto", md: "min(460px, 38vw)" },
+              pr: { md: "72px" },
+              mb: { xs: 3, md: 0 },
+            }}
+          >
+            <Typography variant="overline" component="p" sx={{ color: "text.secondary" }}>
+              What we do
+            </Typography>
+            <Typography variant="h2" sx={{ mt: "18px", fontSize: "clamp(34px, 3.6vw, 52px)", lineHeight: 1.06 }}>
+              Five practice areas, one evidence trail.
+            </Typography>
+            <Box
+              aria-hidden="true"
+              sx={{ display: { xs: "none", md: "block" }, mt: "40px", fontSize: 13, color: "ezra.muted" }}
+            >
+              <Box component="span" sx={{ display: "inline-block", animation: "nudge 1.8s ease-in-out infinite" }}>
+                →
+              </Box>
+            </Box>
+          </Box>
 
           {SERVICES.map((s, i) => (
-            <article key={s.slug} className={styles.panel}>
-              <span className={styles.numeral} aria-hidden="true">
+            <Box component="article" key={s.slug} sx={panel}>
+              <Box
+                component="span"
+                aria-hidden="true"
+                sx={{ fontFamily: serif, fontSize: { xs: 44, md: 64 }, lineHeight: 1, color: "ezra.rule" }}
+              >
                 {ROMAN[i]}
-              </span>
-              <h3 className={styles.title}>{s.title}</h3>
-              <p className={styles.body}>{s.body}</p>
-            </article>
+              </Box>
+              <Typography variant="h3" sx={{ mt: "28px", fontSize: "clamp(28px, 2.6vw, 38px)", lineHeight: 1.1 }}>
+                {s.title}
+              </Typography>
+              <Typography sx={{ mt: "20px", color: "text.secondary" }}>{s.body}</Typography>
+            </Box>
           ))}
 
-          <div className={styles.outro}>
-            <Link href="/services" className={styles.more}>
-              Read the full service descriptions <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </div>
+          <Box sx={{ ...panel, width: "auto", justifyContent: "center", mr: { md: "var(--gutter)" }, pr: { md: 0 } }}>
+            <TextLink href="/services" sx={{ alignSelf: "flex-start", mt: { xs: 0, md: "28px" } }}>
+              Read the full service descriptions →
+            </TextLink>
+          </Box>
+        </Box>
 
-        <div className={styles.progress} aria-hidden="true">
-          <span ref={barRef} />
-        </div>
-      </div>
-    </section>
+        <Box
+          className="rail-progress"
+          aria-hidden="true"
+          sx={{
+            display: "none",
+            position: "absolute",
+            left: EDGE.replace("100%", "100vw"),
+            right: EDGE.replace("100%", "100vw"),
+            bottom: 40,
+            height: "1px",
+            bgcolor: "ezra.rule",
+          }}
+        >
+          <Box
+            ref={barRef}
+            component="span"
+            sx={{ display: "block", height: "100%", bgcolor: "text.primary", transform: "scaleX(0)", transformOrigin: "left" }}
+          />
+        </Box>
+      </Box>
+    </Box>
   );
 }

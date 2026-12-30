@@ -1,51 +1,44 @@
-import Link from "next/link";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Container from "@mui/material/Container";
+import Typography from "@mui/material/Typography";
 import { CTA } from "@/lib/site";
-import styles from "./Brief.module.css";
 
 type Props = {
-  title?: string;
-  placeholder?: string;
+  title: string;
+  body: string;
 };
 
 /**
- * The closing section: one box where visitors describe what they are seeing.
- * Whatever they type is carried into the contact form.
+ * The closing section of a page: heading on the left; the sentence and the
+ * button grouped on the right, under one rule.
  */
-export default function Brief({
-  title = "Tell us what you are seeing.",
-  placeholder = "A vendor's address matches one of our employees…",
-}: Props) {
+export default function Brief({ title, body }: Props) {
   return (
-    <section className={styles.brief}>
-      <div className={styles.inner}>
-        <div>
-          <p className={styles.label}>Free first consultation · 25 minutes · In English</p>
-          <h2 className={styles.title}>{title}</h2>
-          <p className={styles.note}>
-            Confidential. Read by the principal. A reply within one business day.
-          </p>
-        </div>
-        <div>
-          <form action="/contact#form" method="get" className={styles.form}>
-            <label htmlFor="brief" className={styles.srOnly}>
-              Describe what you are seeing
-            </label>
-            <input
-              id="brief"
-              name="message"
-              className={styles.input}
-              placeholder={placeholder}
-              autoComplete="off"
-            />
-            <button type="submit" className={styles.submit}>
-              Continue
-            </button>
-          </form>
-          <Link href={CTA.href} className={styles.direct}>
-            Or book the call directly <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-      </div>
-    </section>
+    <Box component="section" sx={{ py: "clamp(88px, 11vw, 136px)" }}>
+      <Container>
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.2fr) minmax(0, 1fr)" },
+            gap: "32px clamp(40px, 6vw, 96px)",
+            alignItems: "start",
+            pt: "40px",
+            borderTop: 1,
+            borderColor: "text.primary",
+          }}
+        >
+          <Typography variant="h2" sx={{ maxWidth: "16em", fontSize: "clamp(34px, 4vw, 56px)", lineHeight: 1.06 }}>
+            {title}
+          </Typography>
+          <div>
+            <Typography sx={{ maxWidth: "30em", color: "text.secondary" }}>{body}</Typography>
+            <Button href={CTA.href} sx={{ mt: "32px" }}>
+              {CTA.label}
+            </Button>
+          </div>
+        </Box>
+      </Container>
+    </Box>
   );
 }

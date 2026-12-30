@@ -1,20 +1,23 @@
 import type { Metadata } from "next";
+import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
 import Brief from "@/components/Brief";
-import { Head, Rows, Section, kit } from "@/components/kit";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
-import styles from "./international.module.css";
+import { Big, Head, Rows, Section, Split, Sticky } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "International",
   description:
-    "Cross-border financial investigations between the United States, West Africa and Europe, in English and French.",
+    "We support attorneys, companies and development organizations on matters that run between the United States, West Africa and Europe.",
 };
 
+/* All wording on this page comes from the content PDF. Do not add to it. */
+
 const REGIONS = [
-  { name: "United States", note: "Office in Washington, DC" },
-  { name: "West Africa", note: "Ghana and neighboring countries" },
-  { name: "Europe", note: "Remote, and on site on request" },
+  { name: "United States", note: "Washington, DC office" },
+  { name: "West Africa", note: "Ghana and neighbors" },
+  { name: "Europe", note: "Remote and on request" },
 ];
 
 const MATTERS = [
@@ -70,18 +73,41 @@ export default function InternationalPage() {
         label="International matters · English and French"
         title="When the money crosses a border, so does the investigation."
         lede="We support attorneys, companies and development organizations on matters that run between the United States, West Africa and Europe."
-      />
-
-      <Section tight>
-        <ul className={styles.regions}>
-          {REGIONS.map((r) => (
-            <Reveal as="li" key={r.name}>
-              <h2 className={styles.region}>{r.name}</h2>
-              <p className={styles.regionNote}>{r.note}</p>
-            </Reveal>
+      >
+        <Box
+          component="ul"
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", sm: "repeat(3, minmax(0, 1fr))" },
+            borderTop: 1,
+            borderColor: "ezra.rule",
+          }}
+        >
+          {REGIONS.map((r, i) => (
+            <Box
+              component="li"
+              key={r.name}
+              sx={{
+                display: "grid",
+                gap: "4px",
+                py: { xs: 2, sm: "22px" },
+                px: { xs: 0, sm: 3 },
+                borderTop: { xs: i ? 1 : 0, sm: 0 },
+                borderLeft: { xs: 0, sm: i ? 1 : 0 },
+                borderColor: { xs: "ezra.rule", sm: "ezra.rule" },
+                ...(i === 0 && { pl: 0 }),
+              }}
+            >
+              <Typography variant="h3" component="span">
+                {r.name}
+              </Typography>
+              <Typography variant="body2" component="span" sx={{ color: "text.secondary" }}>
+                {r.note}
+              </Typography>
+            </Box>
           ))}
-        </ul>
-      </Section>
+        </Box>
+      </PageHero>
 
       <Section alt>
         <Head label="What we handle" title="Cross-border work that needs one team to see the whole file." />
@@ -89,38 +115,36 @@ export default function InternationalPage() {
       </Section>
 
       <Section>
-        <div className={kit.split}>
-          <div className={kit.sticky}>
+        <Split>
+          <Sticky>
             <Head
               stack
               label="How we work abroad"
               title="Local law decides who may do what. We plan around it."
             />
-          </div>
-          <Rows items={PRINCIPLES.map((p) => ({ key: p.title, title: p.title, body: p.body }))} />
-        </div>
+          </Sticky>
+          <Rows narrow items={PRINCIPLES.map((p) => ({ key: p.title, title: p.title, body: p.body }))} />
+        </Split>
       </Section>
 
       <Section alt>
-        <div className={kit.split}>
+        <Split>
           <Head stack label="Experience on the ground" title="Built on work in Africa and Europe." />
           <Reveal>
-            <p className={kit.big}>
+            <Big>
               Our principal served as Regional Deputy Controller at the U.S. Agency for
               International Development mission in Accra, Ghana, responsible for financial
               management across a six-country regional portfolio, and has worked with partners,
-              host-government counterparts and auditors across the region.
-            </p>
-            <p className={styles.after}>
-              That experience shapes how we read foreign records, and how we ask for them.
-            </p>
+              host-government counterparts and auditors across the region. That experience shapes
+              how we read foreign records and how we ask for them.
+            </Big>
           </Reveal>
-        </div>
+        </Split>
       </Section>
 
       <Brief
-        title="Working across borders?"
-        placeholder="Which countries are involved, and what has to be established?"
+        title="Working with a matter that spans countries?"
+        body="Tell us which countries are involved and what has to be established. We reply in English or French."
       />
     </>
   );

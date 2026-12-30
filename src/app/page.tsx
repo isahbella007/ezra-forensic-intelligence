@@ -1,10 +1,14 @@
-import Link from "next/link";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Container from "@mui/material/Container";
+import Link from "@mui/material/Link";
+import Typography from "@mui/material/Typography";
 import Faq from "@/components/Faq";
 import Reveal from "@/components/Reveal";
 import ServiceRail from "@/components/home/ServiceRail";
 import Shift from "@/components/home/Shift";
+import { Kicker, RuleGrid, RuleItem, SECTION_Y, Section, Split, Sticky, TextLink, Title } from "@/components/ui";
 import { CTA } from "@/lib/site";
-import styles from "./home.module.css";
 
 /*
  * All wording on this page comes from docs/EZRA Forensic Intelligence Website.pdf.
@@ -89,175 +93,299 @@ const QUESTIONS = [
   },
 ];
 
+const rise = (delay: number) => ({ animation: `rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) ${delay}s both` });
+const ivoryDim = "rgba(245, 241, 232, 0.72)";
+
 export default function Home() {
   return (
-    <div className={styles.page} data-direction="b">
+    <>
       {/* ---------- Opening ---------- */}
-      <section className={styles.hero}>
-        <div className={styles.wrap}>
-          <div className={styles.heroGrid}>
-            <div className={styles.heroText}>
-              <p className={styles.kicker}>Financial crime investigations · Washington, DC and worldwide</p>
-              <h1 className={styles.heroTitle}>
+      <Box component="section" sx={{ pt: "calc(var(--header) + 24px)", pb: "clamp(72px, 9vw, 120px)" }}>
+        <Container>
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: { xs: "1fr", md: "minmax(0, 2.2fr) minmax(0, 1fr)" },
+              gap: "48px clamp(40px, 5vw, 72px)",
+              alignItems: "end",
+              mt: "clamp(48px, 6vw, 80px)",
+            }}
+          >
+            <div>
+              <Kicker sx={{ mb: 3 }}>Financial crime investigations · Washington, DC and worldwide</Kicker>
+              <Typography
+                variant="h1"
+                sx={{ fontSize: "clamp(48px, 5.8vw, 88px)", lineHeight: 0.98, ...rise(0) }}
+              >
                 Financial crime,
                 <br />
                 traced to its source.
-              </h1>
-              <p className={styles.heroLede}>
+              </Typography>
+              <Typography
+                variant="subtitle1"
+                sx={{ mt: 4, maxWidth: "32em", color: "text.secondary", ...rise(0.15) }}
+              >
                 EZRA Forensic Intelligence pairs forensic accounting with AI-assisted analysis to
                 investigate fraud, misuse of funds and financial misconduct for attorneys,
                 government contractors and corporate leadership.
-              </p>
-              <div className={styles.actions}>
-                <Link href={CTA.href} className={styles.primary}>
-                  {CTA.label}
-                </Link>
-                <Link href="#services" className={styles.secondary}>
+              </Typography>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  alignItems: "center",
+                  gap: "16px 32px",
+                  mt: 5,
+                  ...rise(0.25),
+                }}
+              >
+                <Button href={CTA.href}>{CTA.label}</Button>
+                {/* Phones: "See our services" sits above the consultation button */}
+                <Link
+                  href="#services"
+                  sx={{
+                    order: { xs: -1, sm: 0 },
+                    pb: "3px",
+                    fontSize: 15,
+                    fontWeight: 500,
+                    borderBottom: 1,
+                    borderColor: "ezra.rule",
+                    "&:hover": { borderColor: "text.primary" },
+                  }}
+                >
                   See our services
                 </Link>
-              </div>
+              </Box>
             </div>
-            <div className={styles.heroPhoto} aria-hidden="true">
-              <div className={styles.photoFrame}>
-                <span>Photograph to come</span>
-              </div>
-            </div>
-          </div>
 
-          <div className={styles.creds}>
-            <p className={styles.credsLabel}>Led by a principal holding</p>
-            <ul>
-              {CREDENTIALS.map((c) => (
-                <li key={c}>{c}</li>
+            {/* Photo placeholder; hidden on phones */}
+            <Box
+              aria-hidden="true"
+              sx={{
+                display: { xs: "none", sm: "grid" },
+                placeItems: "center",
+                position: "relative",
+                overflow: "hidden",
+                height: { md: "100%" },
+                minHeight: { md: 380 },
+                maxWidth: { xs: 380, md: "none" },
+                aspectRatio: { xs: "4 / 5", md: "auto" },
+                background:
+                  "radial-gradient(ellipse at 30% 25%, rgba(255, 255, 255, 0.35), transparent 60%), linear-gradient(160deg, #cfc8ba, #a9a291)",
+                animation: "fade 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both",
+              }}
+            >
+              <Box
+                component="span"
+                sx={{ fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(26, 26, 23, 0.55)" }}
+              >
+                Photograph to come
+              </Box>
+            </Box>
+          </Box>
+
+          {/* Credentials: label and four credentials share one row */}
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: { xs: "1fr", md: "minmax(0, 0.8fr) minmax(0, 4fr)" },
+              mt: "clamp(56px, 7vw, 88px)",
+              borderTop: 1,
+              borderColor: "ezra.rule",
+              fontSize: 15,
+            }}
+          >
+            <Typography sx={{ pt: "22px", pr: 3, fontSize: 15, color: "ezra.muted" }}>
+              Led by a principal holding
+            </Typography>
+            <Box
+              component="ul"
+              sx={{ display: "grid", gridTemplateColumns: { xs: "repeat(2, minmax(0, 1fr))", md: "repeat(4, minmax(0, 1fr))" }, rowGap: { xs: 1, md: 0 } }}
+            >
+              {CREDENTIALS.map((c, i) => (
+                <Typography
+                  component="li"
+                  key={c}
+                  sx={{
+                    fontSize: 15,
+                    pt: { xs: "12px", md: "22px" },
+                    pb: "4px",
+                    px: 3,
+                    borderLeft: 1,
+                    borderColor: "ezra.rule",
+                    ...(i % 2 === 0 && { pl: { xs: 0, md: 3 }, borderLeft: { xs: 0, md: 1 } }),
+                    // After the responsive border, so the colour is not reset by it
+                    borderLeftColor: { xs: "ezra.rule", md: "ezra.rule" },
+                  }}
+                >
+                  {c}
+                </Typography>
               ))}
-            </ul>
-          </div>
-        </div>
-      </section>
+            </Box>
+          </Box>
+        </Container>
+      </Box>
 
       {/* ---------- Who we work with ---------- */}
-      <section className={styles.statement}>
-        <div className={styles.wrap}>
-          <Reveal className={styles.statementHead}>
+      <Box component="section" sx={{ py: "clamp(96px, 12vw, 168px)", color: "ezra.ivory", bgcolor: "primary.main" }}>
+        <Container>
+          <Reveal
+            sx={{
+              display: "grid",
+              gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.3fr) minmax(0, 1fr)" },
+              gap: "32px clamp(40px, 6vw, 96px)",
+              alignItems: "end",
+            }}
+          >
             <div>
-              <p className={styles.kicker}>Who we work with</p>
-              <h2 className={styles.statementText}>
+              <Kicker sx={{ color: "rgba(245, 241, 232, 0.65)" }}>Who we work with</Kicker>
+              <Typography
+                variant="h2"
+                sx={{ mt: "28px", maxWidth: "22em", fontSize: "clamp(30px, 3.6vw, 52px)", lineHeight: 1.15 }}
+              >
                 Investigations built for the people who have to act on the findings.
-              </h2>
+              </Typography>
             </div>
-            <p className={styles.statementLede}>
+            <Typography sx={{ fontSize: 17, color: ivoryDim }}>
               Whether the audience is a judge, an audit committee or a federal contracting officer,
               the work product has to be accurate, documented and easy to follow.
-            </p>
+            </Typography>
           </Reveal>
-          <ul className={styles.audiences}>
+
+          <RuleGrid columns={{ xs: 1, sm: 2, md: 4 }} sx={{ mt: "clamp(72px, 9vw, 120px)" }}>
             {AUDIENCES.map((a) => (
-              <Reveal as="li" key={a.title}>
-                <h3>{a.title}</h3>
-                <p>{a.body}</p>
-              </Reveal>
+              <RuleItem key={a.title} rows={2} sx={{ borderColor: "rgba(245, 241, 232, 0.3)" }}>
+                <Typography variant="h3">{a.title}</Typography>
+                <Typography variant="body2" sx={{ mt: "14px", color: ivoryDim }}>
+                  {a.body}
+                </Typography>
+              </RuleItem>
             ))}
-          </ul>
-        </div>
-      </section>
+          </RuleGrid>
+        </Container>
+      </Box>
 
       <ServiceRail />
 
-      {/* ---------- Warning signs ---------- */}
-      <Shift className={`${styles.section} ${styles.signsSection}`}>
-        <div className={`${styles.wrap} ${styles.split}`}>
-          <div className={styles.sticky}>
-            <p className={styles.kicker}>Warning signs</p>
-            <h2 className={styles.title}>Six signs that a quiet question deserves a closer look.</h2>
-            <p className={styles.note}>
-              A warning sign is not proof. Many have innocent explanations, and an early,
-              confidential review is the fastest way to find out which.
-            </p>
-            <Link href="/resources" className={styles.textLink}>
-              See more warning signs and what to do in the first 48 hours →
-            </Link>
-          </div>
-          <ol className={styles.signs}>
-            {SIGNS.map(([title, body], i) => (
-              <Reveal as="li" key={title}>
-                <span className={styles.signNum}>{i + 1}</span>
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
+      {/* ---------- Warning signs: turns charcoal while it holds the screen ---------- */}
+      <Shift sx={{ py: SECTION_Y }}>
+        <Container>
+          <Split sx={{ gridTemplateColumns: { md: "minmax(0, 0.9fr) minmax(0, 1.2fr)" }, gap: "56px clamp(40px, 7vw, 120px)" }}>
+            <Sticky>
+              <Kicker>Warning signs</Kicker>
+              <Title>Six signs that a quiet question deserves a closer look.</Title>
+              <Typography sx={{ mt: 3, maxWidth: "28em", color: "text.secondary" }}>
+                A warning sign is not proof. Many have innocent explanations, and an early,
+                confidential review is the fastest way to find out which.
+              </Typography>
+              <TextLink href="/resources">See more warning signs and what to do in the first 48 hours →</TextLink>
+            </Sticky>
+            <Box
+              component="ol"
+              sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: "48px 40px" }}
+            >
+              {SIGNS.map(([title, body], i) => (
+                <Reveal as="li" key={title} sx={{ pt: "18px", borderTop: 1, borderColor: "ezra.rule" }}>
+                  <Box
+                    component="span"
+                    sx={{ fontFamily: "var(--font-serif), Georgia, serif", fontSize: 40, lineHeight: 1, color: "ezra.muted" }}
+                  >
+                    {i + 1}
+                  </Box>
+                  <Typography variant="h3" sx={{ mt: "14px", fontSize: 21 }}>
+                    {title}
+                  </Typography>
+                  <Typography variant="body2" sx={{ mt: "10px", color: "text.secondary" }}>
+                    {body}
+                  </Typography>
+                </Reveal>
+              ))}
+            </Box>
+          </Split>
+        </Container>
       </Shift>
 
       {/* ---------- How an engagement runs ---------- */}
-      <section className={`${styles.section} ${styles.alt}`}>
-        <div className={styles.wrap}>
-          <div className={styles.head}>
-            <p className={styles.kicker}>How an engagement runs</p>
-            <h2 className={styles.title}>Five stages, each one documented.</h2>
-            <p className={styles.note}>
-              When you want it, we work at the direction of your counsel, so decisions about
-              privilege stay with your attorney.
-            </p>
-          </div>
-          <ol className={styles.stages}>
-            {STAGES.map(([title, body], i) => (
-              <Reveal as="li" key={title}>
-                <span className={styles.stageNum}>Stage {i + 1}</span>
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <Section alt>
+        <Box sx={{ mb: "clamp(48px, 6vw, 80px)" }}>
+          <Kicker>How an engagement runs</Kicker>
+          <Title>Five stages, each one documented.</Title>
+          <Typography sx={{ mt: 3, maxWidth: "36em", color: "text.secondary" }}>
+            When you want it, we work at the direction of your counsel, so decisions about
+            privilege stay with your attorney.
+          </Typography>
+        </Box>
+        <RuleGrid component="ol" columns={{ xs: 1, sm: 2, md: 5 }} sx={{ columnGap: "32px" }}>
+          {STAGES.map(([title, body], i) => (
+            <RuleItem key={title} rows={3}>
+              <Typography variant="overline" component="span" sx={{ color: "ezra.muted", letterSpacing: "0.14em" }}>
+                Stage {i + 1}
+              </Typography>
+              <Typography variant="h3" sx={{ mt: "12px" }}>
+                {title}
+              </Typography>
+              <Typography variant="body2" sx={{ mt: "10px", color: "text.secondary" }}>
+                {body}
+              </Typography>
+            </RuleItem>
+          ))}
+        </RuleGrid>
+      </Section>
 
       {/* ---------- Why EZRA ---------- */}
-      <section className={styles.section}>
-        <div className={`${styles.wrap} ${styles.split}`}>
+      <Section>
+        <Split sx={{ gridTemplateColumns: { md: "minmax(0, 0.9fr) minmax(0, 1.2fr)" }, gap: "56px clamp(40px, 7vw, 120px)" }}>
           <div>
-            <p className={styles.kicker}>Why EZRA</p>
-            <h2 className={styles.title}>Auditor-grade discipline with modern tools.</h2>
+            <Kicker>Why EZRA</Kicker>
+            <Title>Auditor-grade discipline with modern tools.</Title>
           </div>
-          <ul className={styles.why}>
+          <Box component="ul" sx={{ borderTop: 1, borderColor: "ezra.rule" }}>
             {WHY.map(([title, body]) => (
-              <Reveal as="li" key={title}>
-                <h3>{title}</h3>
-                <p>{body}</p>
+              <Reveal as="li" key={title} sx={{ py: "28px", borderBottom: 1, borderColor: "ezra.rule" }}>
+                <Typography variant="h4">{title}</Typography>
+                <Typography sx={{ mt: "10px", maxWidth: "34em", color: "text.secondary" }}>{body}</Typography>
               </Reveal>
             ))}
-          </ul>
-        </div>
-      </section>
+          </Box>
+        </Split>
+      </Section>
 
       {/* ---------- Common questions ---------- */}
-      <section className={`${styles.section} ${styles.alt}`}>
-        <div className={`${styles.wrap} ${styles.split}`}>
+      <Section alt>
+        <Split sx={{ gridTemplateColumns: { md: "minmax(0, 0.9fr) minmax(0, 1.2fr)" }, gap: "56px clamp(40px, 7vw, 120px)" }}>
           <div>
-            <p className={styles.kicker}>Common questions</p>
-            <Link href="/faq" className={styles.textLink}>
-              Read all questions and answers →
-            </Link>
+            <Kicker>Common questions</Kicker>
+            <TextLink href="/faq">Read all questions and answers →</TextLink>
           </div>
-          <Faq items={QUESTIONS} name="home-faq" />
-        </div>
-      </section>
+          <Faq items={QUESTIONS} />
+        </Split>
+      </Section>
 
       {/* ---------- Close ---------- */}
-      <section className={styles.close}>
-        <div className={`${styles.wrap} ${styles.closeInner}`}>
+      <Section>
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.2fr) minmax(0, 1fr)" },
+            gap: "32px clamp(40px, 6vw, 96px)",
+            alignItems: "start",
+            pt: "40px",
+            borderTop: 1,
+            borderColor: "text.primary",
+          }}
+        >
+          <Title sx={{ mt: 0, fontSize: "clamp(34px, 4vw, 56px)", lineHeight: 1.06 }}>Tell us what you are seeing.</Title>
           <div>
-            <h2 className={styles.title}>Tell us what you are seeing.</h2>
-            <p className={styles.note}>
+            <Typography sx={{ maxWidth: "28em", color: "text.secondary" }}>
               The first conversation is confidential. We will tell you plainly whether an
               investigation makes sense and what it would involve.
-            </p>
+            </Typography>
+            <Button href={CTA.href} sx={{ mt: 4 }}>
+              {CTA.label}
+            </Button>
           </div>
-          <Link href={CTA.href} className={styles.primary}>
-            {CTA.label}
-          </Link>
-        </div>
-      </section>
-    </div>
+        </Box>
+      </Section>
+    </>
   );
 }

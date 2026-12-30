@@ -8,9 +8,7 @@ export const NAV = [
 
 export const CTA = {
   label: "Book a free 25-minute consultation",
-  short: "Book a free consultation",
   href: "/contact#book",
-  note: "First call is free, confidential and in English",
 };
 
 /** Values still to be supplied by EZRA. Rendered visibly so they are easy to spot. */
@@ -28,6 +26,9 @@ export const OFFICE = {
 
 export const DISCLAIMER =
   "EZRA Forensic Intelligence, LLC is not a law firm and does not give legal advice. Past results do not guarantee a similar outcome. Information you send through this site does not create a client relationship until we agree to an engagement in writing.";
+
+export const DISCLAIMER_RESOURCES =
+  "EZRA Forensic Intelligence, LLC is not a law firm and does not give legal advice. The guidance on this page is general information. Past results do not guarantee a similar outcome. Information you send through this site does not create a client relationship until we agree to an engagement in writing.";
 
 export const pad = (n: number) => String(n).padStart(2, "0");
 
