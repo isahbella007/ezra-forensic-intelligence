@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Box from "@mui/material/Box";
+import Link from "@mui/material/Link";
 import Typography from "@mui/material/Typography";
 import Brief from "@/components/Brief";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import Folds from "@/components/Folds";
 import GlossaryCards from "@/components/GlossaryCards";
-import { Band, Head, HeroIndex, MarkedList, Section, Split, Sticky } from "@/components/ui";
+import { Added, Band, Head, HeroIndex, MarkedList, Section, Split, Sticky } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Client Guide",
@@ -209,6 +210,23 @@ export default function ResourcesPage() {
               title="The first 48 hours: six steps that protect the evidence."
               lede="What you do early often decides what can be proved later. This is general guidance, not legal advice."
             />
+            {/* The same six steps on one page. Its source is print/first-48-hours.html. */}
+            <Link
+              component="a"
+              href="/ezra-first-48-hours.pdf"
+              download
+              sx={{
+                display: "inline-block",
+                mb: { xs: 5, md: 0 },
+                pb: "3px",
+                fontSize: 15,
+                fontWeight: 500,
+                borderBottom: 1,
+                borderColor: "currentColor",
+              }}
+            >
+              <Added>Download the six steps (PDF) ↓</Added>
+            </Link>
           </Sticky>
           <MarkedList marks={STEPS.map((_, i) => String(i + 1))} items={STEPS} />
         </Split>
